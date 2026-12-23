@@ -113,10 +113,10 @@ function jsonLd(html) {
     .map(match => JSON.parse(match[1]));
 }
 
-test("search metadata is unique, canonical and source-consistent across all 22 pages", async () => {
+test("search metadata is unique, canonical and source-consistent across all 28 pages", async () => {
   const xml = await (await fetch(origin + "/sitemap.xml")).text();
   const urls = [...xml.matchAll(/<loc>(.+?)<\/loc>/g)].map(match => new URL(match[1]));
-  assert.equal(urls.length, 22);
+  assert.equal(urls.length, 28);
   assert.ok(urls.every(url => url.origin === "https://laoni.ng"));
   const titles = new Set(), descriptions = new Set();
   for (const url of urls) {
@@ -246,4 +246,29 @@ test("launch discovery schema and preview isolation", async () => {
   assert.match(api.headers.get("x-robots-tag") ?? "", /noindex/);
   const home = await fetch(origin);
   assert.doesNotMatch(home.headers.get("content-security-policy") ?? "", /upgrade-insecure-requests/, "HTTP lab must not upgrade asset requests");
+});
+
+test("service landing pages connect the brand, evidence and contact path", async () => {
+  const services = ["ai-automation", "whatsapp-automation", "crm-sales-automation", "custom-business-software", "ai-agents"];
+  const home = await (await fetch(origin)).text();
+  const index = await (await fetch(origin + "/services")).text();
+  assert.match(home, /href="\/services"/);
+  for (const slug of services) {
+    const path = "/services/" + slug;
+    assert.ok(index.includes('href="' + path + '"'));
+    const response = await fetch(origin + path);
+    assert.equal(response.status, 200, path);
+    const html = await response.text();
+    const graph = jsonLd(html).flatMap(item => item["@graph"] ?? []);
+    const service = graph.find(item => item["@type"] === "Service");
+    const brand = graph.find(item => item["@type"] === "Organization");
+    assert.ok(service?.name && service?.description, path);
+    assert.equal(service.provider["@id"], brand?.["@id"], path);
+    assert.equal(service.url, "https://laoni.ng" + path);
+    assert.match(html, /href="\/contact"/);
+    const cases = [...new Set([...html.matchAll(/href="(\/work\/[a-z0-9-]+)"/g)].map(match => match[1]))];
+    assert.equal(cases.length, 3, path);
+    for (const casePath of cases) assert.equal((await fetch(origin + casePath)).status, 200, casePath);
+  }
+  assert.equal((await fetch(origin + "/services/not-a-service")).status, 404);
 });
