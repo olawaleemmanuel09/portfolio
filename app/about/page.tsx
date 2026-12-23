@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { absoluteUrl, pageMetadata, person, organization, personId, shortName, websiteId } from "@/lib/seo";
+import { absoluteUrl, pageMetadata, person, organization, personId, personName, websiteId, professionalProfiles, publicPlaybook } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
 import Link from "next/link";
 import Image from "next/image";
 
-export const metadata: Metadata = pageMetadata("/about", "About Laoni | " + shortName, "Meet Olawale Emmanuel Olaonipekun, the engineer behind Laoni, working on CRM, business systems, API integrations and operational reliability.", "/work/headshot.jpg");
+export const metadata: Metadata = pageMetadata("/about", "About Laoni | " + personName, "Meet Olawale Emmanuel Olaonipekun, the engineer behind Laoni, working on CRM, business systems, API integrations and operational reliability.", "/work/headshot.jpg");
 
 const process = [
   { n: "01", t: "Discover", b: "Sit with the actual work. What gets typed twice, what gets forgotten, where money leaks out." },
@@ -20,13 +20,13 @@ export default function About() {
     <div className="mx-auto max-w-[1180px] px-6 pb-24 pt-28 md:px-8 md:pt-36">
       <JsonLd data={{ "@context": "https://schema.org", "@graph": [person, organization, { "@type": "ProfilePage", "@id": absoluteUrl("/about#profile"), url: absoluteUrl("/about"), mainEntity: { "@id": personId }, isPartOf: { "@id": websiteId } }] }} />
       <h1 className="t-display max-w-[18ch]">
-        Systems that keep running after I leave.
+        Olawale Emmanuel Olaonipekun.
       </h1>
 
       <div className="mt-20 grid gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,4fr)] lg:gap-20">
         <div>
           <p className="t-body ">
-            I am Olawale Emmanuel Olaonipekun, the AI engineer behind Laoni, focused on growth and automation systems. I build the systems behind
+            I am Olawale Emmanuel Olaonipekun, the AI engineer behind Laoni, my professional brand for AI automation and business systems. Based in Nigeria, I work on growth and automation systems and consider remote projects. I build the systems behind
             everyday business operations: orders and payments, lead follow-up,
             sales pipelines, and internal workflows that keep teams moving.
           </p>
@@ -63,6 +63,15 @@ export default function About() {
           </div>
         </div>
       </div>
+
+      <section className="mt-16 border-t border-rule pt-10">
+        <h2 className="t-h2">Engineering work and professional profiles</h2>
+        <p className="t-body mt-4 max-w-[65ch] text-muted">My public n8n Production Playbook documents practical patterns for webhook verification, reconciliation, credential rotation, backups and incident recovery. It is a technical resource, not a claim that every client system is certified.</p>
+        <a href={publicPlaybook} className="link-underline mt-5 inline-block">Read the public engineering playbook on GitHub</a>
+        <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+          {professionalProfiles.map(profile => <li key={profile.name}><a href={profile.url} className="link-underline">{profile.name}</a></li>)}
+        </ul>
+      </section>
 
       <section className="-mx-6 mt-24 border-y border-rule px-6 py-20 md:-mx-8 md:mt-32 md:px-10 md:py-28">
         <div>
