@@ -11,7 +11,7 @@ const needs = [
   "Something else",
 ];
 
-export default function ContactForm({ initialMessage = "", initialNeed = needs[0] }: { initialMessage?: string; initialNeed?: string } = {}) {
+export default function ContactForm({ initialMessage = "", initialNeed = needs[0], source = "contact" }: { initialMessage?: string; initialNeed?: string; source?: "contact" | "assessment" } = {}) {
   const [state, setState] = useState<State>("idle");
   const [message, setMessage] = useState("");
   const sending = useRef(false);
@@ -80,6 +80,7 @@ export default function ContactForm({ initialMessage = "", initialNeed = needs[0
 
   return (
     <form method="post" action="/api/contact" onSubmit={onSubmit} className="grid gap-7" data-hero="1" noValidate>
+      <input type="hidden" name="source" value={source} />
       <Field name="name" label="Name" required />
       <Field name="email" label="Email" type="email" required />
       <Field name="company" label="Company" />
