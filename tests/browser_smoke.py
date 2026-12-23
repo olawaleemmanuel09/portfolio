@@ -1,6 +1,7 @@
 """Run against a local production build. Set CHROMIUM_PATH for system Chromium."""
 import os
 from pathlib import Path
+from urllib.parse import quote
 
 from playwright.sync_api import sync_playwright
 
@@ -149,9 +150,46 @@ with sync_playwright() as playwright:
         assert response is not None and response.status == 200, slug
         assert page.locator("main h1").count() == 1, slug
         assert page.get_by_role("heading", name="The work at a glance.").count() == 1, slug
-        assert page.get_by_role("navigation", name="Case study contact options").get_by_role("link", name="Discuss a project").get_attribute("href") == "/contact", slug
+        assert page.get_by_role("navigation", name="Case study contact options").get_by_role("link", name="Discuss a project").get_attribute("href") == "/contact?from=" + quote("/work/" + slug, safe=""), slug
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), slug
     page.close()
+    # Exercise a real service-to-contact journey and the browser submission.
+    # Intercept the endpoint so CI never sends real mail or needs secrets.
+    for width in (390, 1440):
+        page = browser.new_page(viewport={"width": width, "height": 900}, reduced_motion="reduce")
+        page.goto(origin + "/services/ai-agents", wait_until="domcontentloaded")
+        page.get_by_role("link", name="Discuss your project").click()
+        page.wait_for_url("**/contact?from=*")
+        assert page.locator("[name=source]").input_value() == "/services/ai-agents"
+        assert page.locator("#need").input_value() == "AI assistants and agents"
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+        requests = []
+        def mock_contact(route):
+            requests.append(route.request.post_data_json)
+            if len(requests) == 1:
+                route.fulfill(status=502, json={"error": "That did not send. Please email me directly."})
+            else:
+                route.fulfill(status=200, json={"ok": True})
+        page.route("**/api/contact", mock_contact)
+        page.get_by_role("button", name="Send message").click()
+        page.get_by_role("alert").filter(has_text="Name, email and message are all required.").wait_for()
+        assert not requests
+        page.locator("#name").fill("Portfolio QA")
+        page.locator("#email").fill("qa@example.invalid")
+        page.locator("#timeframe").select_option("soon")
+        page.locator("#message").fill("Automated portfolio test; no real message.")
+        page.get_by_role("button", name="Send message").click()
+        page.get_by_role("alert").filter(has_text="That did not send.").wait_for()
+        assert page.locator("#message").input_value() == "Automated portfolio test; no real message."
+        page.get_by_role("button", name="Send message").click()
+        page.get_by_text("Message received.", exact=True).wait_for()
+        assert len(requests) == 2
+        for payload in requests:
+            assert payload["source"] == "/services/ai-agents"
+            assert payload["need"] == "AI assistants and agents"
+            assert payload["timeframe"] == "soon"
+            assert payload["website"] == ""
+        page.close()
     # Static motion is a first-class path, including the screenshot's 1366x635 viewport.
     # A clipped sticky frame must never hide the evidence disclaimer or case-study link.
     for width, height in ((1366, 635), (1440, 900)):
