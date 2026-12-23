@@ -160,7 +160,7 @@ export default function PortfolioHome({ preview = false }: { preview?: boolean }
         <div className="v2-container">
           <p className="v2-eyebrow">06 / COLLABORATION</p>
           <h2>What&apos;s slowing <span>your business down?</span></h2>
-          <p>Open to AI engineering roles and projects with a real operational problem to solve.</p>
+          <p>Through Laoni, I take on AI engineering roles and projects with a real operational problem to solve.</p>
           <div className="v2-actions">
             <Link prefetch={false} href="/contact" className="v2-button v2-accent-button">Discuss a project ↗</Link>
             <Link prefetch={false} href="/resume" className="v2-project-link">Request my engineering CV ↗</Link>
