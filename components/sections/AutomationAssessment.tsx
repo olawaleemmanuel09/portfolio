@@ -42,7 +42,7 @@ export default function AutomationAssessment() {
           </div>
           <h2 className="t-h2 mt-10">Discuss your project</h2>
           <p className="t-small my-5 text-muted">Review and edit your brief before you send it. Nothing has been submitted yet.</p>
-          <ContactForm initialNeed="Automating an existing process" initialMessage={brief.message} />
+          <ContactForm source="assessment" initialNeed="Automating an existing process" initialMessage={brief.message} />
         </> : <>
           <h2 className="t-h2">Start with a practical pilot</h2>
           <p className="t-body mt-4 text-muted">You will get a suggested next step and a metric to track. The brief is prepared in your browser and only emailed if you choose to send it.</p>
