@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata("/", homeTitle, homeDescription, 
 export default function Home() {
   return (
     <>
-      <JsonLd data={{ "@context": "https://schema.org", "@graph": [person, website] }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@graph": [person, organization, website] }} />
       <PortfolioHome />
     </>
   );
