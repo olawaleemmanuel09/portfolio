@@ -114,10 +114,10 @@ function jsonLd(html) {
     .map(match => JSON.parse(match[1]));
 }
 
-test("search metadata is unique, canonical and source-consistent across all 28 pages", async () => {
+test("search metadata is unique, canonical and source-consistent across all 33 pages", async () => {
   const xml = await (await fetch(origin + "/sitemap.xml")).text();
   const urls = [...xml.matchAll(/<loc>(.+?)<\/loc>/g)].map(match => new URL(match[1]));
-  assert.equal(urls.length, 28);
+  assert.equal(urls.length, 33);
   assert.ok(urls.every(url => url.origin === "https://laoni.ng"));
   const titles = new Set(), descriptions = new Set();
   for (const url of urls) {
@@ -138,7 +138,7 @@ test("search metadata is unique, canonical and source-consistent across all 28 p
     assert.ok(ogUrl, "Missing Open Graph URL: " + url.pathname);
     assert.equal(new URL(ogUrl).href, url.href, url.pathname);
     assert.ok(html.includes('name="twitter:card"'), url.pathname);
-    if (url.pathname.startsWith("/work/")) {
+    if (url.pathname.startsWith("/work/") || url.pathname.startsWith("/insights/") || url.pathname.startsWith("/industries/")) {
       const graph = jsonLd(html).flatMap(item => item["@graph"] ?? []);
       const article = graph.find(item => item["@type"] === "Article");
       const person = graph.find(item => item["@type"] === "Person");
@@ -161,6 +161,7 @@ test("professional identity and crawler policy are explicit without invented rev
   const brand = homeGraph.find(item => item["@type"] === "Organization");
   const website = homeGraph.find(item => item["@type"] === "WebSite");
   assert.equal(brand?.name, "Laoni");
+  assert.match(home, /<meta name="msvalidate\.01" content="DAE4D688A134C54B9334CCD1AEC921DA"\s*\/?\s*>/);
   assert.equal(brand?.founder["@id"], person["@id"]);
   assert.equal(website?.publisher["@id"], brand["@id"]);
   assert.equal(website?.url, "https://laoni.ng/");
@@ -282,4 +283,102 @@ test("service landing pages connect the brand, evidence and contact path", async
     for (const casePath of cases) assert.equal((await fetch(origin + casePath)).status, 200, casePath);
   }
   assert.equal((await fetch(origin + "/services/not-a-service")).status, 404);
+});
+
+test("automation readiness guide is discoverable and evidence-linked", async () => {
+  const guidePath = "/insights/automation-readiness";
+  const sitemap = await (await fetch(origin + "/sitemap.xml")).text();
+  assert.ok(sitemap.includes("https://laoni.ng" + guidePath));
+  const index = await (await fetch(origin + "/services")).text();
+  assert.ok(index.includes('href="' + guidePath + '"'));
+  const res = await fetch(origin + guidePath);
+  assert.equal(res.status, 200);
+  const html = await res.text();
+  for (const path of ["/about", "/contact", "/services/ai-automation", "/work/lead-capture-crm-sync", "/work/whatsapp-ordering-system", "/work/elion-sales-command-centre"]) {
+    assert.ok(html.includes('href="' + path + '"'), path);
+    assert.equal((await fetch(origin + path)).status, 200, path);
+  }
+  const graph = jsonLd(html).flatMap(item => item["@graph"] ?? []);
+  const article = graph.find(item => item["@type"] === "Article");
+  const author = graph.find(item => item["@type"] === "Person");
+  assert.equal(article.author["@id"], author["@id"]);
+});
+
+test("industry guides have canonical articles, reciprocal discovery and verified case links", async () => {
+  const routes = ["real-estate", "restaurants", "small-business"];
+  const services = await (await fetch(origin + "/services")).text();
+  const readiness = await (await fetch(origin + "/insights/automation-readiness")).text();
+  const sitemap = await (await fetch(origin + "/sitemap.xml")).text();
+  for (const slug of routes) {
+    const path = "/industries/" + slug;
+    assert.ok(services.includes('href="' + path + '"'));
+    assert.ok(readiness.includes('href="' + path + '"'));
+    assert.ok(sitemap.includes("https://laoni.ng" + path));
+    const response = await fetch(origin + path);
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.match(html, /href="\/about"/);
+    assert.match(html, /href="\/contact"/);
+    assert.match(html, /href="\/insights\/automation-readiness"/);
+    const cases = [...new Set([...html.matchAll(/href="(\/work\/[a-z0-9-]+)"/g)].map(match => match[1]))];
+    assert.equal(cases.length, 3);
+    for (const route of cases) assert.equal((await fetch(origin + route)).status, 200, route);
+    for (const other of routes.filter(item => item !== slug)) assert.ok(html.includes('href="/industries/' + other + '"'));
+  }
+  assert.equal((await fetch(origin + "/industries/unknown")).status, 404);
+});
+
+
+test("assessment is discoverable and creates a bounded, honest project brief", async () => {
+  const { prepareAssessment, workflows, frequencies, readiness } = await import("../lib/automation-assessment.ts");
+  for (let w = 0; w < workflows.length; w++) {
+    for (let f = 0; f < frequencies.length; f++) {
+      for (let p = 0; p < readiness.length; p++) {
+        const brief = prepareAssessment(w, f, p, "Manual tasks");
+        assert.ok(brief.message.includes(workflows[w].label));
+        assert.ok(brief.message.includes(frequencies[f]));
+        assert.ok(brief.message.includes(readiness[p]));
+        assert.ok(brief.message.length < 5000);
+        assert.equal(brief.metric, workflows[w].metric);
+        if (p === 2) assert.match(brief.nextStep, /Document the workflow/);
+      }
+    }
+  }
+  for (const args of [[-1,0,0,""],[0,99,0,""],[0,0,0.5,""],[0,0,0,"x".repeat(1001)]]) assert.equal(prepareAssessment(...args), null);
+  const html = await (await fetch(origin + "/assessment")).text();
+  assert.match(html, /Prepare project brief/);
+  assert.match(html, /name="workflow"/);
+  assert.match(html, /name="frequency"/);
+  assert.match(html, /name="process"/);
+  assert.match(html, /only emailed if you choose to send it/);
+  assert.doesNotMatch(html, /name="email"/);
+  for (const path of ["/services", "/contact"]) {
+    assert.match(await (await fetch(origin + path)).text(), /href="\/assessment"/);
+  }
+});
+
+
+test("conversion metrics only retain fixed contact categories", async () => {
+  const { contactSource, contactMetric } = await import("../lib/contact-metrics.ts");
+  assert.equal(contactSource("assessment"), "assessment");
+  assert.equal(contactSource("person@example.com"), "contact");
+  assert.equal(contactSource(null), "contact");
+  assert.deepEqual(contactMetric("assessment", "accepted"), {event:"portfolio_contact", source:"assessment", outcome:"accepted"});
+  assert.deepEqual(contactMetric("contact", "provider_rejected"), {event:"portfolio_contact", source:"contact", outcome:"provider_rejected"});
+});
+
+
+test("professional identity uses consistent authoritative profile and public evidence links", async () => {
+  const about = await (await fetch(origin + "/about")).text();
+  assert.match(about, /<h1[^>]*>\s*Olawale Emmanuel Olaonipekun\./);
+  assert.ok(about.includes('href="https://github.com/olawaleemmanuel09/n8n-production-playbook"'));
+  for (const url of ["https://github.com/olawaleemmanuel09", "https://www.linkedin.com/in/olawale-olaonipekun-0505303b4", "https://x.com/LaoniAI"]) assert.ok(about.includes('href="' + url + '"'));
+  const graph = jsonLd(about).flatMap(item => item["@graph"] ?? []);
+  const person = graph.find(item => item["@type"] === "Person");
+  const brand = graph.find(item => item["@type"] === "Organization");
+  assert.equal(person.affiliation["@id"], brand["@id"]);
+  assert.equal(brand.founder["@id"], person["@id"]);
+  assert.equal(person.mainEntityOfPage, "https://laoni.ng/about");
+  assert.deepEqual(brand.sameAs, ["https://x.com/LaoniAI"]);
+  assert.equal(person.sameAs.length, 2);
 });

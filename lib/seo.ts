@@ -6,6 +6,12 @@ export const personName = "Olawale Emmanuel Olaonipekun";
 export const shortName = "Olawale Olaonipekun";
 export const jobTitle = "AI Engineer — Growth & Automation Systems";
 export const brandName = "Laoni";
+export const professionalProfiles = [
+  { name: "GitHub", url: "https://github.com/olawaleemmanuel09" },
+  { name: "LinkedIn", url: "https://www.linkedin.com/in/olawale-olaonipekun-0505303b4" },
+  { name: "X · @LaoniAI", url: "https://x.com/LaoniAI" },
+] as const;
+export const publicPlaybook = "https://github.com/olawaleemmanuel09/n8n-production-playbook";
 export const homeTitle = "Laoni | Olawale Emmanuel Olaonipekun — AI Automation Engineer";
 export const homeDescription = "Laoni is the professional brand of Olawale Emmanuel Olaonipekun, an AI automation engineer building CRM integrations, WhatsApp workflows and custom business systems.";
 export const absoluteUrl = (path: string) => new URL(path, siteUrl).href;
@@ -23,11 +29,9 @@ export const person = {
   url: absoluteUrl("/about"),
   jobTitle,
   image: absoluteUrl("/work/headshot.jpg"),
-  sameAs: [
-    "https://github.com/olawaleemmanuel09",
-    "https://www.linkedin.com/in/olawale-olaonipekun-0505303b4",
-    "https://x.com/LaoniAI",
-  ],
+  sameAs: professionalProfiles.slice(0, 2).map(profile => profile.url),
+  affiliation: { "@id": organizationId },
+  mainEntityOfPage: absoluteUrl("/about"),
 };
 
 export const organization = {
@@ -38,6 +42,7 @@ export const organization = {
   url: absoluteUrl("/"),
   description: homeDescription,
   founder: { "@id": personId },
+  sameAs: [professionalProfiles[2].url],
 };
 
 export const website = {
@@ -45,7 +50,7 @@ export const website = {
   "@id": websiteId,
   url: absoluteUrl("/"),
   name: brandName,
-  alternateName: [personName, "Laoni AI"],
+  alternateName: ["Laoni AI", "Laoni — " + personName, personName],
   publisher: { "@id": organizationId },
   inLanguage: "en",
 };

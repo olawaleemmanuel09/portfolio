@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata, shortName } from "@/lib/seo";
 import ContactForm from "@/components/sections/ContactForm";
@@ -26,6 +27,8 @@ export default function Contact() {
             Open to AI engineering roles, remote or Lagos-based, and to
             contract work. Include the role or process you want to discuss.
           </p>
+
+          <p className="t-body mt-6"><Link href="/assessment" className="link-underline">Not sure what to automate? Start with the assessment.</Link></p>
 
           <dl className="mt-10">
             {channels.map((c) => (

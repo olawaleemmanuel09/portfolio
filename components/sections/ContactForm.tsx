@@ -11,7 +11,7 @@ const needs = [
   "Something else",
 ];
 
-export default function ContactForm() {
+export default function ContactForm({ initialMessage = "", initialNeed = needs[0], source = "contact" }: { initialMessage?: string; initialNeed?: string; source?: "contact" | "assessment" } = {}) {
   const [state, setState] = useState<State>("idle");
   const [message, setMessage] = useState("");
   const sending = useRef(false);
@@ -80,6 +80,7 @@ export default function ContactForm() {
 
   return (
     <form method="post" action="/api/contact" onSubmit={onSubmit} className="grid gap-7" data-hero="1" noValidate>
+      <input type="hidden" name="source" value={source} />
       <Field name="name" label="Name" required />
       <Field name="email" label="Email" type="email" required />
       <Field name="company" label="Company" />
@@ -92,7 +93,7 @@ export default function ContactForm() {
           id="need"
           name="need"
           className="t-body border-b border-rule bg-transparent py-2 outline-none transition-colors focus:border-[var(--color-accent)]"
-          defaultValue={needs[0]}
+          defaultValue={initialNeed}
         >
           {needs.map((n) => (
             <option key={n}>{n}</option>
@@ -107,7 +108,8 @@ export default function ContactForm() {
         <textarea
           id="message"
           name="message"
-          rows={5}
+          rows={initialMessage ? 10 : 5}
+          defaultValue={initialMessage}
           required
           maxLength={5000}
           className="t-body resize-none border-b border-rule bg-transparent py-2 outline-none transition-colors focus:border-[var(--color-accent)]"

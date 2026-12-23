@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { clientAddress, createContactThrottle } from "@/lib/contact-throttle";
 
+import { contactSource, logContactMetric } from "@/lib/contact-metrics";
+
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
@@ -115,11 +117,13 @@ export async function POST(request: Request) {
     );
   }
 
+  const source = contactSource(body.source);
   const key = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO;
   const from = process.env.CONTACT_FROM ?? "Portfolio <onboarding@resend.dev>";
 
   if (!key || !to) {
+    logContactMetric(source, "not_configured");
     console.error("[contact] Not configured: RESEND_API_KEY or CONTACT_TO missing.");
     return NextResponse.json(
       { error: "The form is not connected yet. Please email me directly." },
@@ -158,6 +162,7 @@ export async function POST(request: Request) {
 
     if (!res.ok) {
       // Log the provider's reason, never return it: it can echo configuration.
+      logContactMetric(source, "provider_rejected");
       console.error("[contact] Resend rejected the message", res.status);
       return NextResponse.json(
         { error: "That did not send. Please email me directly." },
@@ -165,8 +170,10 @@ export async function POST(request: Request) {
       );
     }
 
+    logContactMetric(source, "accepted");
     return NextResponse.json({ ok: true });
   } catch {
+    logContactMetric(source, "provider_unreachable");
     console.error("[contact] Request to Resend failed");
     return NextResponse.json(
       { error: "That did not send. Please email me directly." },
