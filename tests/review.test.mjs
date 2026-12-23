@@ -117,6 +117,7 @@ test("search metadata is unique, canonical and source-consistent across all 22 p
   const xml = await (await fetch(origin + "/sitemap.xml")).text();
   const urls = [...xml.matchAll(/<loc>(.+?)<\/loc>/g)].map(match => new URL(match[1]));
   assert.equal(urls.length, 22);
+  assert.ok(urls.every(url => url.origin === "https://laoni.ng"));
   const titles = new Set(), descriptions = new Set();
   for (const url of urls) {
     const html = await (await fetch(origin + url.pathname)).text();
@@ -155,7 +156,17 @@ test("professional identity and crawler policy are explicit without invented rev
   const person = homeGraph.find(item => item["@type"] === "Person");
   assert.equal(person?.name, "Olawale Emmanuel Olaonipekun");
   assert.equal(aboutGraph.find(item => item["@type"] === "ProfilePage")?.mainEntity["@id"], person["@id"]);
-  assert.ok(homeGraph.some(item => item["@type"] === "WebSite"));
+  assert.ok(person.alternateName.includes("Olaonipekun Olawale"));
+  const brand = homeGraph.find(item => item["@type"] === "Organization");
+  const website = homeGraph.find(item => item["@type"] === "WebSite");
+  assert.equal(brand?.name, "Laoni");
+  assert.equal(brand?.founder["@id"], person["@id"]);
+  assert.equal(website?.publisher["@id"], brand["@id"]);
+  assert.equal(website?.url, "https://laoni.ng/");
+  assert.match(about, /the AI engineer behind Laoni/);
+  const old = await fetch(origin + "/work/cefa?ref=migration", { headers: { host: "olawaleolaonipekun.vercel.app" }, redirect: "manual" });
+  assert.equal(old.status, 308);
+  assert.equal(old.headers.get("location"), "https://laoni.ng/work/cefa?ref=migration");
   const robots = await (await fetch(origin + "/robots.txt")).text();
   assert.match(robots, /User-Agent: OAI-SearchBot/i);
   assert.match(robots, /Disallow: \/api\//i);
