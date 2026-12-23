@@ -355,3 +355,13 @@ test("assessment is discoverable and creates a bounded, honest project brief", a
     assert.match(await (await fetch(origin + path)).text(), /href="\/assessment"/);
   }
 });
+
+
+test("conversion metrics only retain fixed contact categories", async () => {
+  const { contactSource, contactMetric } = await import("../lib/contact-metrics.ts");
+  assert.equal(contactSource("assessment"), "assessment");
+  assert.equal(contactSource("person@example.com"), "contact");
+  assert.equal(contactSource(null), "contact");
+  assert.deepEqual(contactMetric("assessment", "accepted"), {event:"portfolio_contact", source:"assessment", outcome:"accepted"});
+  assert.deepEqual(contactMetric("contact", "provider_rejected"), {event:"portfolio_contact", source:"contact", outcome:"provider_rejected"});
+});
