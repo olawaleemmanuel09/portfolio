@@ -365,3 +365,19 @@ test("conversion metrics only retain fixed contact categories", async () => {
   assert.deepEqual(contactMetric("assessment", "accepted"), {event:"portfolio_contact", source:"assessment", outcome:"accepted"});
   assert.deepEqual(contactMetric("contact", "provider_rejected"), {event:"portfolio_contact", source:"contact", outcome:"provider_rejected"});
 });
+
+
+test("professional identity uses consistent authoritative profile and public evidence links", async () => {
+  const about = await (await fetch(origin + "/about")).text();
+  assert.match(about, /<h1[^>]*>\s*Olawale Emmanuel Olaonipekun\./);
+  assert.ok(about.includes('href="https://github.com/olawaleemmanuel09/n8n-production-playbook"'));
+  for (const url of ["https://github.com/olawaleemmanuel09", "https://www.linkedin.com/in/olawale-olaonipekun-0505303b4", "https://x.com/LaoniAI"]) assert.ok(about.includes('href="' + url + '"'));
+  const graph = jsonLd(about).flatMap(item => item["@graph"] ?? []);
+  const person = graph.find(item => item["@type"] === "Person");
+  const brand = graph.find(item => item["@type"] === "Organization");
+  assert.equal(person.affiliation["@id"], brand["@id"]);
+  assert.equal(brand.founder["@id"], person["@id"]);
+  assert.equal(person.mainEntityOfPage, "https://laoni.ng/about");
+  assert.deepEqual(brand.sameAs, ["https://x.com/LaoniAI"]);
+  assert.equal(person.sameAs.length, 2);
+});
