@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import JsonLd from "@/components/seo/JsonLd";
+import { industryGuides } from "@/lib/data/industry-guides";
 import { absoluteUrl, pageMetadata, person, personId, organization, organizationId, websiteId } from "@/lib/seo";
 
 const path = "/insights/automation-readiness";
@@ -54,6 +55,10 @@ export default function AutomationReadiness() {
       <section className="mt-14 border-t border-rule pt-8">
         <h2 className="t-h2">What a pilot should prove</h2>
         <ol className="mt-5 list-decimal space-y-3 pl-6 t-body text-muted"><li>The normal path works end to end.</li><li>Duplicates and retries cannot create conflicting records.</li><li>Failures are visible to the team and can be recovered.</li><li>A human can review exceptions and stop the workflow.</li><li>The measured business outcome justifies ongoing operation.</li></ol>
+      </section>
+      <section className="mt-14 border-t border-rule pt-8">
+        <h2 className="t-h2">Explore workflows for your industry</h2>
+        <ul className="mt-5 space-y-4">{industryGuides.map(guide => <li key={guide.slug}><Link prefetch={false} href={"/industries/" + guide.slug} className="link-underline">{guide.title}</Link></li>)}</ul>
       </section>
       <section className="mt-14 border-t border-rule pt-8">
         <h2 className="t-h2">Discuss your first automation</h2>
