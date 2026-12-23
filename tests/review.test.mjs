@@ -114,10 +114,10 @@ function jsonLd(html) {
     .map(match => JSON.parse(match[1]));
 }
 
-test("search metadata is unique, canonical and source-consistent across all 29 pages", async () => {
+test("search metadata is unique, canonical and source-consistent across all 32 pages", async () => {
   const xml = await (await fetch(origin + "/sitemap.xml")).text();
   const urls = [...xml.matchAll(/<loc>(.+?)<\/loc>/g)].map(match => new URL(match[1]));
-  assert.equal(urls.length, 29);
+  assert.equal(urls.length, 32);
   assert.ok(urls.every(url => url.origin === "https://laoni.ng"));
   const titles = new Set(), descriptions = new Set();
   for (const url of urls) {
@@ -138,7 +138,7 @@ test("search metadata is unique, canonical and source-consistent across all 29 p
     assert.ok(ogUrl, "Missing Open Graph URL: " + url.pathname);
     assert.equal(new URL(ogUrl).href, url.href, url.pathname);
     assert.ok(html.includes('name="twitter:card"'), url.pathname);
-    if (url.pathname.startsWith("/work/") || url.pathname.startsWith("/insights/")) {
+    if (url.pathname.startsWith("/work/") || url.pathname.startsWith("/insights/") || url.pathname.startsWith("/industries/")) {
       const graph = jsonLd(html).flatMap(item => item["@graph"] ?? []);
       const article = graph.find(item => item["@type"] === "Article");
       const person = graph.find(item => item["@type"] === "Person");
@@ -301,4 +301,28 @@ test("automation readiness guide is discoverable and evidence-linked", async () 
   const article = graph.find(item => item["@type"] === "Article");
   const author = graph.find(item => item["@type"] === "Person");
   assert.equal(article.author["@id"], author["@id"]);
+});
+
+test("industry guides have canonical articles, reciprocal discovery and verified case links", async () => {
+  const routes = ["real-estate", "restaurants", "small-business"];
+  const services = await (await fetch(origin + "/services")).text();
+  const readiness = await (await fetch(origin + "/insights/automation-readiness")).text();
+  const sitemap = await (await fetch(origin + "/sitemap.xml")).text();
+  for (const slug of routes) {
+    const path = "/industries/" + slug;
+    assert.ok(services.includes('href="' + path + '"'));
+    assert.ok(readiness.includes('href="' + path + '"'));
+    assert.ok(sitemap.includes("https://laoni.ng" + path));
+    const response = await fetch(origin + path);
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.match(html, /href="\/about"/);
+    assert.match(html, /href="\/contact"/);
+    assert.match(html, /href="\/insights\/automation-readiness"/);
+    const cases = [...new Set([...html.matchAll(/href="(\/work\/[a-z0-9-]+)"/g)].map(match => match[1]))];
+    assert.equal(cases.length, 3);
+    for (const route of cases) assert.equal((await fetch(origin + route)).status, 200, route);
+    for (const other of routes.filter(item => item !== slug)) assert.ok(html.includes('href="/industries/' + other + '"'));
+  }
+  assert.equal((await fetch(origin + "/industries/unknown")).status, 404);
 });
