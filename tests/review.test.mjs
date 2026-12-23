@@ -1,6 +1,7 @@
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
+import { get as httpGet } from "node:http";
 import { setTimeout as delay } from "node:timers/promises";
 
 const origin = "http://127.0.0.1:3197";
@@ -164,9 +165,19 @@ test("professional identity and crawler policy are explicit without invented rev
   assert.equal(website?.publisher["@id"], brand["@id"]);
   assert.equal(website?.url, "https://laoni.ng/");
   assert.match(about, /the AI engineer behind Laoni/);
-  const old = await fetch(origin + "/work/cefa?ref=migration", { headers: { host: "olawaleolaonipekun.vercel.app" }, redirect: "manual" });
+  // Native fetch may normalize the Host header to the connection URL.
+  // Send an explicit HTTP Host header to exercise Next’s host-based rule.
+  const old = await new Promise((resolve, reject) => {
+    const req = httpGet(origin + "/work/cefa?ref=migration", {
+      headers: { Host: "olawaleolaonipekun.vercel.app" },
+    }, response => {
+      response.resume();
+      resolve({ status: response.statusCode, location: response.headers.location });
+    });
+    req.on("error", reject);
+  });
   assert.equal(old.status, 308);
-  assert.equal(old.headers.get("location"), "https://laoni.ng/work/cefa?ref=migration");
+  assert.equal(old.location, "https://laoni.ng/work/cefa?ref=migration");
   const robots = await (await fetch(origin + "/robots.txt")).text();
   assert.match(robots, /User-Agent: OAI-SearchBot/i);
   assert.match(robots, /Disallow: \/api\//i);
