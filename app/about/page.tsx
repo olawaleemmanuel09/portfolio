@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { absoluteUrl, pageMetadata, person, personId, shortName, websiteId } from "@/lib/seo";
+import { absoluteUrl, pageMetadata, person, organization, personId, shortName, websiteId } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
 import Link from "next/link";
 import Image from "next/image";
 
-export const metadata: Metadata = pageMetadata("/about", "About | " + shortName, "Meet Olawale Emmanuel Olaonipekun, an AI automation engineer working on CRM, business systems, API integrations and operational reliability.", "/work/headshot.jpg");
+export const metadata: Metadata = pageMetadata("/about", "About Laoni | " + shortName, "Meet Olawale Emmanuel Olaonipekun, the engineer behind Laoni, working on CRM, business systems, API integrations and operational reliability.", "/work/headshot.jpg");
 
 const process = [
   { n: "01", t: "Discover", b: "Sit with the actual work. What gets typed twice, what gets forgotten, where money leaks out." },
@@ -18,7 +18,7 @@ const process = [
 export default function About() {
   return (
     <div className="mx-auto max-w-[1180px] px-6 pb-24 pt-28 md:px-8 md:pt-36">
-      <JsonLd data={{ "@context": "https://schema.org", "@graph": [person, { "@type": "ProfilePage", "@id": absoluteUrl("/about#profile"), url: absoluteUrl("/about"), mainEntity: { "@id": personId }, isPartOf: { "@id": websiteId } }] }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@graph": [person, organization, { "@type": "ProfilePage", "@id": absoluteUrl("/about#profile"), url: absoluteUrl("/about"), mainEntity: { "@id": personId }, isPartOf: { "@id": websiteId } }] }} />
       <h1 className="t-display max-w-[18ch]">
         Systems that keep running after I leave.
       </h1>
@@ -26,7 +26,7 @@ export default function About() {
       <div className="mt-20 grid gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,4fr)] lg:gap-20">
         <div>
           <p className="t-body ">
-            I am Olawale Emmanuel Olaonipekun, an AI Engineer focused on growth and automation systems. I build the systems behind
+            I am Olawale Emmanuel Olaonipekun, the AI engineer behind Laoni, focused on growth and automation systems. I build the systems behind
             everyday business operations: orders and payments, lead follow-up,
             sales pipelines, and internal workflows that keep teams moving.
           </p>
