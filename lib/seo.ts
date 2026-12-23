@@ -43,7 +43,6 @@ export const organization = {
   description: homeDescription,
   founder: { "@id": personId },
   sameAs: [professionalProfiles[2].url],
-  slogan: "AI automation and business systems",
 };
 
 export const website = {
