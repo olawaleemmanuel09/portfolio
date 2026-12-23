@@ -71,10 +71,15 @@ logs: every failure path logs a line beginning `[contact]`.
 
 ## Search and sharing
 
-Set `SITE_URL` to the public production origin before building to generate canonical URLs, the sitemap and social image links for that domain. It defaults to https://olawaleolaonipekun.vercel.app.
+Set `SITE_URL` to the public production origin before building to generate canonical URLs, the sitemap and social image links for that domain. It defaults to https://laoni.ng. The previous Vercel hostname redirects to the canonical domain.
+
+## Analytics and search measurement
+
+Vercel Web Analytics is enabled for the portfolio. The production-only integration accepts aggregate page views on `https://laoni.ng`, excludes previews and internal routes, and strips query strings and fragments. No custom events or contact-form contents are sent to analytics. The existing Hobby plan has a shared capped events allowance; no paid add-ons are required for this setup.
+
+Review the previous 7 and 28 days in Vercel Analytics (production environment, canonical hostname), Google Search Console and Bing Webmaster Tools. Track visitors, top landing pages, referral sources, search impressions, clicks, click-through rate, indexed pages and actual verified enquiries from the contact inbox separately. Contact-page traffic measures interest, not completed enquiries. Record missing data as unavailable rather than zero. AI citation data is available only when the relevant search platform reports it; do not infer citation counts from crawler access or IndexNow acceptance.
 
 ## Deploying
 
 Push to GitHub, import the repo on Vercel, add the two environment variables,
-deploy. To keep the existing GitHub Pages URL working, serve the same repo from
-both: Pages builds from the branch, Vercel builds from the same commits.
+deploy. Use Vercel as the production host. Do not publish a second indexable copy of the portfolio.
