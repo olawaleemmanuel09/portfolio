@@ -114,10 +114,10 @@ function jsonLd(html) {
     .map(match => JSON.parse(match[1]));
 }
 
-test("search metadata is unique, canonical and source-consistent across all 28 pages", async () => {
+test("search metadata is unique, canonical and source-consistent across all 32 pages", async () => {
   const xml = await (await fetch(origin + "/sitemap.xml")).text();
   const urls = [...xml.matchAll(/<loc>(.+?)<\/loc>/g)].map(match => new URL(match[1]));
-  assert.equal(urls.length, 28);
+  assert.equal(urls.length, 32);
   assert.ok(urls.every(url => url.origin === "https://laoni.ng"));
   const titles = new Set(), descriptions = new Set();
   for (const url of urls) {
@@ -282,4 +282,26 @@ test("service landing pages connect the brand, evidence and contact path", async
     for (const casePath of cases) assert.equal((await fetch(origin + casePath)).status, 200, casePath);
   }
   assert.equal((await fetch(origin + "/services/not-a-service")).status, 404);
+});
+
+test("insights are linked, attributable, canonical and grounded in existing services and case studies", async () => {
+  const index = await (await fetch(origin + "/insights")).text();
+  const home = await (await fetch(origin)).text();
+  assert.match(home, /href="\/insights"/);
+  for (const slug of ["what-to-automate-first", "whatsapp-automation-for-business", "reliable-ai-agents-for-business"]) {
+    const route = "/insights/" + slug;
+    assert.ok(index.includes('href="' + route + '"'));
+    const response = await fetch(origin + route);
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    const graph = jsonLd(html).flatMap(item => item["@graph"] ?? []);
+    const article = graph.find(item => item["@type"] === "Article");
+    assert.equal(article?.author["@id"], graph.find(item => item["@type"] === "Person")?.["@id"]);
+    assert.equal(article?.mainEntityOfPage, "https://laoni.ng" + route);
+    assert.match(html, /href="\/contact"/);
+    const links = [...new Set([...html.matchAll(/href="(\/(?:work|services)\/[a-z0-9-]+)"/g)].map(m => m[1]))];
+    assert.equal(links.length, 3);
+    for (const link of links) assert.equal((await fetch(origin + link)).status, 200);
+  }
+  assert.equal((await fetch(origin + "/insights/nonexistent")).status, 404);
 });
