@@ -1,6 +1,7 @@
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
+import { get as httpGet } from "node:http";
 import { setTimeout as delay } from "node:timers/promises";
 
 const origin = "http://127.0.0.1:3197";
@@ -113,10 +114,11 @@ function jsonLd(html) {
     .map(match => JSON.parse(match[1]));
 }
 
-test("search metadata is unique, canonical and source-consistent across all 22 pages", async () => {
+test("search metadata is unique, canonical and source-consistent across all 28 pages", async () => {
   const xml = await (await fetch(origin + "/sitemap.xml")).text();
   const urls = [...xml.matchAll(/<loc>(.+?)<\/loc>/g)].map(match => new URL(match[1]));
-  assert.equal(urls.length, 22);
+  assert.equal(urls.length, 28);
+  assert.ok(urls.every(url => url.origin === "https://laoni.ng"));
   const titles = new Set(), descriptions = new Set();
   for (const url of urls) {
     const html = await (await fetch(origin + url.pathname)).text();
@@ -155,7 +157,27 @@ test("professional identity and crawler policy are explicit without invented rev
   const person = homeGraph.find(item => item["@type"] === "Person");
   assert.equal(person?.name, "Olawale Emmanuel Olaonipekun");
   assert.equal(aboutGraph.find(item => item["@type"] === "ProfilePage")?.mainEntity["@id"], person["@id"]);
-  assert.ok(homeGraph.some(item => item["@type"] === "WebSite"));
+  assert.ok(person.alternateName.includes("Olaonipekun Olawale"));
+  const brand = homeGraph.find(item => item["@type"] === "Organization");
+  const website = homeGraph.find(item => item["@type"] === "WebSite");
+  assert.equal(brand?.name, "Laoni");
+  assert.equal(brand?.founder["@id"], person["@id"]);
+  assert.equal(website?.publisher["@id"], brand["@id"]);
+  assert.equal(website?.url, "https://laoni.ng/");
+  assert.match(about, /the AI engineer behind Laoni/);
+  // Native fetch may normalize the Host header to the connection URL.
+  // Send an explicit HTTP Host header to exercise Next’s host-based rule.
+  const old = await new Promise((resolve, reject) => {
+    const req = httpGet(origin + "/work/cefa?ref=migration", {
+      headers: { Host: "olawaleolaonipekun.vercel.app" },
+    }, response => {
+      response.resume();
+      resolve({ status: response.statusCode, location: response.headers.location });
+    });
+    req.on("error", reject);
+  });
+  assert.equal(old.status, 308);
+  assert.equal(old.location, "https://laoni.ng/work/cefa?ref=migration");
   const robots = await (await fetch(origin + "/robots.txt")).text();
   assert.match(robots, /User-Agent: OAI-SearchBot/i);
   assert.match(robots, /Disallow: \/api\//i);
@@ -235,4 +257,29 @@ test("launch discovery schema and preview isolation", async () => {
   assert.match(api.headers.get("x-robots-tag") ?? "", /noindex/);
   const home = await fetch(origin);
   assert.doesNotMatch(home.headers.get("content-security-policy") ?? "", /upgrade-insecure-requests/, "HTTP lab must not upgrade asset requests");
+});
+
+test("service landing pages connect the brand, evidence and contact path", async () => {
+  const services = ["ai-automation", "whatsapp-automation", "crm-sales-automation", "custom-business-software", "ai-agents"];
+  const home = await (await fetch(origin)).text();
+  const index = await (await fetch(origin + "/services")).text();
+  assert.match(home, /href="\/services"/);
+  for (const slug of services) {
+    const path = "/services/" + slug;
+    assert.ok(index.includes('href="' + path + '"'));
+    const response = await fetch(origin + path);
+    assert.equal(response.status, 200, path);
+    const html = await response.text();
+    const graph = jsonLd(html).flatMap(item => item["@graph"] ?? []);
+    const service = graph.find(item => item["@type"] === "Service");
+    const brand = graph.find(item => item["@type"] === "Organization");
+    assert.ok(service?.name && service?.description, path);
+    assert.equal(service.provider["@id"], brand?.["@id"], path);
+    assert.equal(service.url, "https://laoni.ng" + path);
+    assert.match(html, /href="\/contact"/);
+    const cases = [...new Set([...html.matchAll(/href="(\/work\/[a-z0-9-]+)"/g)].map(match => match[1]))];
+    assert.equal(cases.length, 3, path);
+    for (const casePath of cases) assert.equal((await fetch(origin + casePath)).status, 200, casePath);
+  }
+  assert.equal((await fetch(origin + "/services/not-a-service")).status, 404);
 });

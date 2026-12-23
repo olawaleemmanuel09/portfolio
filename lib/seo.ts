@@ -5,17 +5,21 @@ import { siteUrl } from "@/lib/site";
 export const personName = "Olawale Emmanuel Olaonipekun";
 export const shortName = "Olawale Olaonipekun";
 export const jobTitle = "AI Engineer — Growth & Automation Systems";
-export const homeTitle = "Olawale Emmanuel Olaonipekun | AI Automation Engineer";
-export const homeDescription = "AI automation engineer building CRM integrations, business platforms and AI workflows. Explore engineering case studies, delivery status and project evidence.";
+export const brandName = "Laoni";
+export const homeTitle = "Laoni | Olawale Emmanuel Olaonipekun — AI Automation Engineer";
+export const homeDescription = "Laoni is the professional brand of Olawale Emmanuel Olaonipekun, an AI automation engineer building CRM integrations, WhatsApp workflows and custom business systems.";
 export const absoluteUrl = (path: string) => new URL(path, siteUrl).href;
 export const personId = absoluteUrl("/#person");
 export const websiteId = absoluteUrl("/#website");
+export const organizationId = absoluteUrl("/#laoni");
 
 export const person = {
   "@type": "Person",
   "@id": personId,
   name: personName,
-  alternateName: shortName,
+  alternateName: [shortName, "Olaonipekun Olawale", "Olaonipekun Olawale Emmanuel", "Laoni"],
+  description: homeDescription,
+  knowsAbout: ["AI automation", "Business process automation", "CRM integrations", "WhatsApp automation", "API integration", "Custom software development"],
   url: absoluteUrl("/about"),
   jobTitle,
   image: absoluteUrl("/work/headshot.jpg"),
@@ -26,12 +30,23 @@ export const person = {
   ],
 };
 
+export const organization = {
+  "@type": "Organization",
+  "@id": organizationId,
+  name: brandName,
+  alternateName: "Laoni AI",
+  url: absoluteUrl("/"),
+  description: homeDescription,
+  founder: { "@id": personId },
+};
+
 export const website = {
   "@type": "WebSite",
   "@id": websiteId,
   url: absoluteUrl("/"),
-  name: personName,
-  publisher: { "@id": personId },
+  name: brandName,
+  alternateName: [personName, "Laoni AI"],
+  publisher: { "@id": organizationId },
   inLanguage: "en",
 };
 
@@ -64,7 +79,7 @@ export function pageMetadata(path: string, title: string, description: string, i
     alternates: { canonical: url },
     openGraph: {
       type: article ? "article" : "website",
-      url, title, description, siteName: personName,
+      url, title, description, siteName: brandName,
       ...(image ? { images: [{ url: absoluteUrl(image), alt: title }] } : {}),
     },
     twitter: {

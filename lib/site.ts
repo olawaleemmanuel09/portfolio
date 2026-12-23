@@ -1,3 +1,3 @@
 export const siteUrl = new URL(
-  process.env.SITE_URL || "https://olawaleolaonipekun.vercel.app"
+  process.env.SITE_URL || "https://laoni.ng"
 );
