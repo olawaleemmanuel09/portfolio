@@ -114,10 +114,10 @@ function jsonLd(html) {
     .map(match => JSON.parse(match[1]));
 }
 
-test("search metadata is unique, canonical and source-consistent across all 32 pages", async () => {
+test("search metadata is unique, canonical and source-consistent across all 33 pages", async () => {
   const xml = await (await fetch(origin + "/sitemap.xml")).text();
   const urls = [...xml.matchAll(/<loc>(.+?)<\/loc>/g)].map(match => new URL(match[1]));
-  assert.equal(urls.length, 32);
+  assert.equal(urls.length, 33);
   assert.ok(urls.every(url => url.origin === "https://laoni.ng"));
   const titles = new Set(), descriptions = new Set();
   for (const url of urls) {
@@ -325,4 +325,33 @@ test("industry guides have canonical articles, reciprocal discovery and verified
     for (const other of routes.filter(item => item !== slug)) assert.ok(html.includes('href="/industries/' + other + '"'));
   }
   assert.equal((await fetch(origin + "/industries/unknown")).status, 404);
+});
+
+
+test("assessment is discoverable and creates a bounded, honest project brief", async () => {
+  const { prepareAssessment, workflows, frequencies, readiness } = await import("../lib/automation-assessment.ts");
+  for (let w = 0; w < workflows.length; w++) {
+    for (let f = 0; f < frequencies.length; f++) {
+      for (let p = 0; p < readiness.length; p++) {
+        const brief = prepareAssessment(w, f, p, "Manual tasks");
+        assert.ok(brief.message.includes(workflows[w].label));
+        assert.ok(brief.message.includes(frequencies[f]));
+        assert.ok(brief.message.includes(readiness[p]));
+        assert.ok(brief.message.length < 5000);
+        assert.equal(brief.metric, workflows[w].metric);
+        if (p === 2) assert.match(brief.nextStep, /Document the workflow/);
+      }
+    }
+  }
+  for (const args of [[-1,0,0,""],[0,99,0,""],[0,0,0.5,""],[0,0,0,"x".repeat(1001)]]) assert.equal(prepareAssessment(...args), null);
+  const html = await (await fetch(origin + "/assessment")).text();
+  assert.match(html, /Prepare project brief/);
+  assert.match(html, /name="workflow"/);
+  assert.match(html, /name="frequency"/);
+  assert.match(html, /name="process"/);
+  assert.match(html, /only emailed if you choose to send it/);
+  assert.doesNotMatch(html, /name="email"/);
+  for (const path of ["/services", "/contact"]) {
+    assert.match(await (await fetch(origin + path)).text(), /href="\/assessment"/);
+  }
 });
