@@ -19,7 +19,7 @@ export const person = {
   name: personName,
   alternateName: [shortName, "Olaonipekun Olawale", "Olaonipekun Olawale Emmanuel", "Laoni"],
   description: homeDescription,
-  knowsAbout: ["AI automation", "Business process automation", "CRM integrations", "WhatsApp automation", "API integration", "Custom software engineering"],
+  knowsAbout: ["AI automation", "Business process automation", "CRM integrations", "WhatsApp automation", "API integration", "Custom software development"],
   url: absoluteUrl("/about"),
   jobTitle,
   image: absoluteUrl("/work/headshot.jpg"),
