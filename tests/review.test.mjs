@@ -161,6 +161,7 @@ test("professional identity and crawler policy are explicit without invented rev
   const brand = homeGraph.find(item => item["@type"] === "Organization");
   const website = homeGraph.find(item => item["@type"] === "WebSite");
   assert.equal(brand?.name, "Laoni");
+  assert.match(home, /<meta name="msvalidate\.01" content="DAE4D688A134C54B9334CCD1AEC921DA"\s*\/?\s*>/);
   assert.equal(brand?.founder["@id"], person["@id"]);
   assert.equal(website?.publisher["@id"], brand["@id"]);
   assert.equal(website?.url, "https://laoni.ng/");
