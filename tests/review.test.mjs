@@ -114,10 +114,10 @@ function jsonLd(html) {
     .map(match => JSON.parse(match[1]));
 }
 
-test("search metadata is unique, canonical and source-consistent across all 28 pages", async () => {
+test("search metadata is unique, canonical and source-consistent across all 29 pages", async () => {
   const xml = await (await fetch(origin + "/sitemap.xml")).text();
   const urls = [...xml.matchAll(/<loc>(.+?)<\/loc>/g)].map(match => new URL(match[1]));
-  assert.equal(urls.length, 28);
+  assert.equal(urls.length, 29);
   assert.ok(urls.every(url => url.origin === "https://laoni.ng"));
   const titles = new Set(), descriptions = new Set();
   for (const url of urls) {
@@ -138,7 +138,7 @@ test("search metadata is unique, canonical and source-consistent across all 28 p
     assert.ok(ogUrl, "Missing Open Graph URL: " + url.pathname);
     assert.equal(new URL(ogUrl).href, url.href, url.pathname);
     assert.ok(html.includes('name="twitter:card"'), url.pathname);
-    if (url.pathname.startsWith("/work/")) {
+    if (url.pathname.startsWith("/work/") || url.pathname.startsWith("/insights/")) {
       const graph = jsonLd(html).flatMap(item => item["@graph"] ?? []);
       const article = graph.find(item => item["@type"] === "Article");
       const person = graph.find(item => item["@type"] === "Person");
@@ -282,4 +282,23 @@ test("service landing pages connect the brand, evidence and contact path", async
     for (const casePath of cases) assert.equal((await fetch(origin + casePath)).status, 200, casePath);
   }
   assert.equal((await fetch(origin + "/services/not-a-service")).status, 404);
+});
+
+test("automation readiness guide is discoverable and evidence-linked", async () => {
+  const guidePath = "/insights/automation-readiness";
+  const sitemap = await (await fetch(origin + "/sitemap.xml")).text();
+  assert.ok(sitemap.includes("https://laoni.ng" + guidePath));
+  const index = await (await fetch(origin + "/services")).text();
+  assert.ok(index.includes('href="' + guidePath + '"'));
+  const res = await fetch(origin + guidePath);
+  assert.equal(res.status, 200);
+  const html = await res.text();
+  for (const path of ["/about", "/contact", "/services/ai-automation", "/work/lead-capture-crm-sync", "/work/whatsapp-ordering-system", "/work/elion-sales-command-centre"]) {
+    assert.ok(html.includes('href="' + path + '"'), path);
+    assert.equal((await fetch(origin + path)).status, 200, path);
+  }
+  const graph = jsonLd(html).flatMap(item => item["@graph"] ?? []);
+  const article = graph.find(item => item["@type"] === "Article");
+  const author = graph.find(item => item["@type"] === "Person");
+  assert.equal(article.author["@id"], author["@id"]);
 });
