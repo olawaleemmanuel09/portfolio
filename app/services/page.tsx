@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { services } from "@/lib/data/services";
+import { industryGuides } from "@/lib/data/industry-guides";
 import { pageMetadata, absoluteUrl, websiteId, organization, person } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
 
@@ -19,6 +20,10 @@ export default function Services() {
           <Link prefetch={false} href={"/services/" + s.slug} className="mt-5 inline-block link-underline">Explore the service</Link>
         </li>)}
       </ul>
+      <section className="mt-16 border-t border-rule pt-10">
+        <h2 className="t-h2">Automation by industry</h2>
+        <div className="mt-6 grid gap-6 md:grid-cols-3">{industryGuides.map(guide => <article key={guide.slug} className="border-t border-rule pt-5"><h3 className="text-xl font-semibold"><Link href={"/industries/" + guide.slug} prefetch={false} className="link-underline">{guide.name}</Link></h3><p className="t-body mt-3 text-muted">{guide.description}</p></article>)}</div>
+      </section>
       <section className="mt-16 border-t border-rule pt-10"><h2 className="t-h2">Decide what to automate first</h2><p className="t-body mt-3 text-muted">Evaluate repetitive work, calculate the current workload and choose a measurable pilot.</p><Link prefetch={false} href="/insights/automation-readiness" className="mt-5 inline-block link-underline">Read the automation readiness guide</Link></section>
       <section className="mt-16 border-t border-rule pt-10"><h2 className="t-h2">Have a process in mind?</h2><p className="t-body mt-3 text-muted">Tell me what your team needs to improve. We can review the workflow and agree on a practical scope.</p><Link prefetch={false} className="mt-5 inline-block link-underline" href="/contact">Discuss a project</Link></section>
     </div>
