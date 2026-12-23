@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { contactHref } from "@/lib/enquiry";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { insights } from "@/lib/data/insights";
@@ -44,7 +45,7 @@ export default async function Insight({ params }: Props) {
       </section>
       <section className="mt-14 border-t border-rule pt-10">
         <h2 className="t-h2">Discuss your workflow</h2>
-        <div className="mt-5 flex flex-wrap gap-6">{service && <Link prefetch={false} href={"/services/" + service.slug} className="link-underline">{service.name}</Link>}<Link prefetch={false} href="/contact" className="link-underline">Contact Laoni</Link><Link prefetch={false} href="/insights" className="link-underline">All insights</Link></div>
+        <div className="mt-5 flex flex-wrap gap-6">{service && <Link prefetch={false} href={"/services/" + service.slug} className="link-underline">{service.name}</Link>}<Link prefetch={false} href={contactHref(path)} className="link-underline">Contact Laoni</Link><Link prefetch={false} href="/insights" className="link-underline">All insights</Link></div>
       </section>
     </article>
   );

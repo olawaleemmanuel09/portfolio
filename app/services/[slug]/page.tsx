@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { contactHref } from "@/lib/enquiry";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { services } from "@/lib/data/services";
@@ -32,7 +33,7 @@ export default async function ServicePage({ params }: Props) {
       <nav aria-label="Breadcrumb" className="t-small mb-8 text-muted"><Link prefetch={false} href="/services" className="link-underline">Services</Link> / {service.name}</nav>
       <h1 className="t-display max-w-[18ch]">{service.name}</h1>
       <p className="t-body mt-8 max-w-[65ch] text-muted">{service.intro}</p>
-      <Link prefetch={false} href="/contact" className="mt-6 inline-block link-underline">Discuss your project</Link>
+      <Link prefetch={false} href={contactHref(path)} className="mt-6 inline-block link-underline">Discuss your project</Link>
       <div className="mt-16 grid gap-12 border-t border-rule pt-10 md:grid-cols-2">
         <section><h2 className="t-h2">When this helps</h2><ul className="mt-5 grid gap-4">{service.situations.map(text => <li key={text} className="t-body border-b border-rule pb-4">{text}</li>)}</ul></section>
         <section><h2 className="t-h2">What we can build</h2><ul className="mt-5 grid gap-4">{service.deliverables.map(text => <li key={text} className="t-body border-b border-rule pb-4">{text}</li>)}</ul></section>
@@ -43,7 +44,7 @@ export default async function ServicePage({ params }: Props) {
         <ul className="mt-6 grid gap-6 md:grid-cols-3">{related.map(p => <li key={p.slug} className="min-w-0 border-t border-rule pt-5"><h3 className="text-xl font-semibold"><Link prefetch={false} href={"/work/" + p.slug} className="link-underline">{p.title}</Link></h3><p className="t-small mt-2 text-muted">{p.statusLabel}</p><p className="t-body mt-3 text-muted">{p.summary}</p></li>)}</ul>
       </section>
       <section className="mt-16 border-t border-rule pt-10"><h2 className="t-h2">{service.question}</h2><p className="t-body mt-4 max-w-[65ch] text-muted">{service.answer}</p></section>
-      <section className="mt-16 border-t border-rule pt-10"><h2 className="t-h2">Let&apos;s review your workflow.</h2><p className="t-body mt-3 text-muted">Start with your current process and what needs to change. Scope and delivery depend on the systems involved.</p><div className="mt-5 flex flex-wrap gap-6"><Link prefetch={false} href="/contact" className="link-underline">Contact Laoni</Link><Link prefetch={false} href="/services" className="link-underline">All services</Link></div></section>
+      <section className="mt-16 border-t border-rule pt-10"><h2 className="t-h2">Let&apos;s review your workflow.</h2><p className="t-body mt-3 text-muted">Start with your current process and what needs to change. Scope and delivery depend on the systems involved.</p><div className="mt-5 flex flex-wrap gap-6"><Link prefetch={false} href={contactHref(path)} className="link-underline">Contact Laoni</Link><Link prefetch={false} href="/services" className="link-underline">All services</Link></div></section>
     </div>
   );
 }

@@ -145,5 +145,5 @@ test("case study contact and summary are server-rendered without new claims", ()
   assert.match(page, /evidence\?\.boundaries/);
   assert.match(page, /aria-label="Case study contact options"/);
   assert.match(page, /href="\/resume"/);
-  assert.match(page, /href="\/contact"/);
+  assert.match(page, /contactHref\("\/work\/" \+ project\.slug\)/);
 });

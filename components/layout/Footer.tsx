@@ -3,6 +3,7 @@ import Link from "next/link";
 const channels = [
   { href: "/services", label: "Services" },
   { href: "/insights", label: "Insights" },
+  { href: "/contact", label: "Contact" },
   { href: "mailto:olawaleemmanuel100@gmail.com", label: "Email" },
   { href: "https://github.com/olawaleemmanuel09", label: "GitHub" },
   { href: "https://x.com/LaoniAI", label: "X" },

@@ -1,17 +1,11 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { timeframes, type EnquiryContext } from "@/lib/enquiry";
 
 type State = "idle" | "sending" | "sent" | "error";
 
-const needs = [
-  "A role on your team",
-  "Contract or freelance work",
-  "Automating an existing process",
-  "Something else",
-];
-
-export default function ContactForm() {
+export default function ContactForm({ needs, context }: { needs: string[]; context?: EnquiryContext }) {
   const [state, setState] = useState<State>("idle");
   const [message, setMessage] = useState("");
   const sending = useRef(false);
@@ -80,26 +74,35 @@ export default function ContactForm() {
 
   return (
     <form method="post" action="/api/contact" onSubmit={onSubmit} className="grid gap-7" data-hero="1" noValidate>
+      {context && <><p className="t-small text-muted">Regarding: {context.label}</p><input type="hidden" name="source" value={context.path} /></>}
       <Field name="name" label="Name" required />
       <Field name="email" label="Email" type="email" required />
       <Field name="company" label="Company" />
 
       <div className="grid gap-2">
         <label htmlFor="need" className="t-small text-muted">
-          What do you need help with?
+          What do you need help with? (optional)
         </label>
         <select
           id="need"
           name="need"
           className="t-body border-b border-rule bg-transparent py-2 outline-none transition-colors focus:border-[var(--color-accent)]"
-          defaultValue={needs[0]}
+          defaultValue={context?.need ?? ""}
         >
+          <option value="">Choose a topic</option>
           {needs.map((n) => (
             <option key={n}>{n}</option>
           ))}
         </select>
       </div>
 
+      <div className="grid gap-2">
+        <label htmlFor="timeframe" className="t-small text-muted">When would you like to start? (optional)</label>
+        <select id="timeframe" name="timeframe" defaultValue="" className="t-body border-b border-rule bg-transparent py-2 outline-none transition-colors focus:border-[var(--color-accent)]">
+          <option value="">Choose a timeframe</option>
+          {timeframes.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}
+        </select>
+      </div>
       <div className="grid gap-2">
         <label htmlFor="message" className="t-small text-muted">
           Message
@@ -110,11 +113,12 @@ export default function ContactForm() {
           rows={5}
           required
           maxLength={5000}
+          placeholder={context?.need ? "What is the current workflow, and what would you like to improve?" : "Tell me about your project, workflow or role."}
           className="t-body resize-none border-b border-rule bg-transparent py-2 outline-none transition-colors focus:border-[var(--color-accent)]"
         />
       </div>
 
-      <p className="t-small text-muted">Your contact details and message are emailed to Olawale so he can reply. Please leave out confidential client information.</p>
+      <p className="t-small text-muted">Your contact details and message are emailed to Olawale so he can reply. The service or portfolio page you came from is included when available. Please leave out confidential client information.</p>
 
       <noscript><p className="t-small text-muted">This form requires JavaScript. Please use <a className="underline" href="mailto:olawaleemmanuel100@gmail.com">direct email</a> instead.</p></noscript>
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { contactHref } from "@/lib/enquiry";
 import type { Metadata } from "next";
 import { services } from "@/lib/data/services";
 import { pageMetadata, absoluteUrl, websiteId, organization, person } from "@/lib/seo";
@@ -20,7 +21,7 @@ export default function Services() {
         </li>)}
       </ul>
       <p className="t-body mt-10 text-muted">Not sure where to begin? Read the <Link prefetch={false} href="/insights" className="link-underline">engineering guides</Link> on choosing and validating automation.</p>
-      <section className="mt-16 border-t border-rule pt-10"><h2 className="t-h2">Have a process in mind?</h2><p className="t-body mt-3 text-muted">Tell me what your team needs to improve. We can review the workflow and agree on a practical scope.</p><Link prefetch={false} className="mt-5 inline-block link-underline" href="/contact">Discuss a project</Link></section>
+      <section className="mt-16 border-t border-rule pt-10"><h2 className="t-h2">Have a process in mind?</h2><p className="t-body mt-3 text-muted">Tell me what your team needs to improve. We can review the workflow and agree on a practical scope.</p><Link prefetch={false} className="mt-5 inline-block link-underline" href={contactHref("/services")}>Discuss a project</Link></section>
     </div>
   );
 }

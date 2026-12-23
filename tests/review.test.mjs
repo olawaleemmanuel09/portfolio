@@ -305,3 +305,20 @@ test("insights are linked, attributable, canonical and grounded in existing serv
   }
   assert.equal((await fetch(origin + "/insights/nonexistent")).status, 404);
 });
+
+test("service, insights and case links carry context into the canonical contact page", async () => {
+  for (const [path, expected] of [["/services/ai-agents", "AI assistants and agents"], ["/insights/whatsapp-automation-for-business", "WhatsApp business automation"], ["/work/cefa", "CEFA cohort platform"]]) {
+    const page = await (await fetch(origin + path)).text();
+    const destination = "/contact?from=" + encodeURIComponent(path);
+    assert.ok(page.includes('href="' + destination + '"'), path);
+    const response = await fetch(origin + destination);
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.ok(html.includes('name="source"') && html.includes('value="' + path + '"'), path);
+    assert.ok(html.includes(expected), path);
+    assert.match(html, /rel="canonical" href="https:\/\/laoni\.ng\/contact"/);
+  }
+  const bad = await (await fetch(origin + "/contact?from=" + encodeURIComponent("https://external.invalid/"))).text();
+  assert.doesNotMatch(bad, /name="source"/);
+  assert.match(bad, /Choose a topic/);
+});

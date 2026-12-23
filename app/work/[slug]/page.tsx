@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { absoluteUrl, caseMetadata, person, personName, personId, websiteId } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
 import Link from "next/link";
+import { contactHref } from "@/lib/enquiry";
 import { notFound } from "next/navigation";
 import { projects, getProject } from "@/lib/data/projects";
 import { engineeringEvidence } from "@/lib/data/engineeringEvidence";
@@ -257,7 +258,7 @@ export default async function CaseStudy({
             <p>Discuss the operational problem, the constraints and the outcome you need. Or explore my experience for an engineering role.</p>
           </div>
           <nav aria-label="Case study contact options" className="case-conversion-links">
-            <Link prefetch={false} href="/contact"><span>Discuss a project</span><span aria-hidden="true">↗</span></Link>
+            <Link prefetch={false} href={contactHref("/work/" + project.slug)}><span>Discuss a project</span><span aria-hidden="true">↗</span></Link>
             <Link prefetch={false} href="/resume"><span>Request my engineering CV</span><span aria-hidden="true">↗</span></Link>
             <Link prefetch={false} href="/work"><span>Explore more case studies</span><span aria-hidden="true">↗</span></Link>
           </nav>
