@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { clientAddress, createContactThrottle } from "@/lib/contact-throttle";
+import { resolveEnquiryContext, enquiryTimeframe } from "@/lib/enquiry";
+import { enquiryCatalog } from "@/lib/enquiry-catalog";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -83,6 +85,8 @@ export async function POST(request: Request) {
   const email = clean(body.email, 200);
   const company = clean(body.company, 160);
   const need = clean(body.need, 160);
+  const source = resolveEnquiryContext(body.source, enquiryCatalog);
+  const timeframe = enquiryTimeframe(body.timeframe);
   const message = cleanMultiline(body.message, 5000);
 
   if (!name || !email || !message) {
@@ -131,6 +135,8 @@ export async function POST(request: Request) {
     `From:    ${name} <${email}>`,
     `Company: ${company || "not given"}`,
     `Needs:   ${need || "not given"}`,
+    `Timing:  ${timeframe || "not given"}`,
+    `Page:    ${source ? source.label + " (" + source.path + ")" : "Direct or unknown"}`,
     "",
     message,
   ].join("\n");
