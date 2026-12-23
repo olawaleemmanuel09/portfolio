@@ -46,7 +46,7 @@ export default function About() {
             outcomes that only show up over time. I also teach it. I run a
             cohort-based automation programme and built the platform it runs on.
           </p>
-          <p className="t-body mt-5 text-muted">Explore my <Link prefetch={false} href="/work" className="link-underline">engineering case studies</Link> or <Link prefetch={false} href="/contact" className="link-underline">professional contact details</Link>.</p>
+          <p className="t-body mt-5 text-muted">Explore my <Link prefetch={false} href="/work" className="link-underline">engineering case studies</Link>, <Link prefetch={false} href="/services" className="link-underline">automation services</Link> or <Link prefetch={false} href="/contact" className="link-underline">professional contact details</Link>.</p>
         </div>
 
         <div>
