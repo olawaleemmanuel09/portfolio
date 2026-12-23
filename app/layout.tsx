@@ -5,6 +5,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import PortfolioAnalytics from "@/components/analytics/PortfolioAnalytics";
 import ProjectTransition from "@/components/motion/ProjectTransition";
 
 const archivo = localFont({
@@ -35,6 +36,7 @@ export default function RootLayout({
         <ProjectTransition />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
+        {process.env.VERCEL_ENV === "production" && <PortfolioAnalytics />}
       </body>
     </html>
   );
