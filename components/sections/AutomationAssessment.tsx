@@ -20,13 +20,13 @@ export default function AutomationAssessment() {
 
   return (
     <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
-      <form className="grid content-start gap-7" onSubmit={prepare}>
-        <Choice name="workflow" label="What do you want to improve?" options={workflows.map(w => w.label)} />
-        <Choice name="frequency" label="How often does this work happen?" options={frequencies} />
-        <Choice name="process" label="How established is the process?" options={readiness} />
+      <form method="post" action="/assessment" className="grid content-start gap-7" onSubmit={prepare}>
+        <Choice name="workflow" label="What do you want to improve?" disabled={brief !== null} options={workflows.map(w => w.label)} />
+        <Choice name="frequency" label="How often does this work happen?" disabled={brief !== null} options={frequencies} />
+        <Choice name="process" label="How established is the process?" disabled={brief !== null} options={readiness} />
         <div className="grid gap-2">
           <label htmlFor="context" className="t-small text-muted">Current tools and problem (optional)</label>
-          <textarea id="context" name="context" rows={4} maxLength={1000} className={fieldClass} placeholder="For example, leads arrive via WhatsApp but follow-ups are recorded manually." />
+          <textarea id="context" name="context" disabled={brief !== null} rows={4} maxLength={1000} className={fieldClass} placeholder="For example, leads arrive via WhatsApp but follow-ups are recorded manually." />
         </div>
         <p className="t-small text-muted">Leave out passwords, customer details and confidential business information.</p>
         <button type="submit" disabled={brief !== null} className="t-small w-fit border border-ink px-7 py-3 disabled:opacity-50">Prepare project brief</button>
@@ -52,10 +52,10 @@ export default function AutomationAssessment() {
   );
 }
 
-function Choice({ name, label, options }: { name: string; label: string; options: readonly string[] }) {
+function Choice({ name, label, options, disabled }: { name: string; label: string; options: readonly string[]; disabled: boolean }) {
   return <div className="grid gap-2">
     <label htmlFor={name} className="t-small text-muted">{label}</label>
-    <select name={name} id={name} defaultValue="" required className={fieldClass}>
+    <select name={name} id={name} defaultValue="" required disabled={disabled} className={fieldClass}>
       <option value="" disabled>Select an option</option>
       {options.map((option, index) => <option key={option} value={index}>{option}</option>)}
     </select>
