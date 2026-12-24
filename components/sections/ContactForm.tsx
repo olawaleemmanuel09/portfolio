@@ -73,7 +73,7 @@ export default function ContactForm({ needs, context }: { needs: string[]; conte
   }
 
   return (
-    <form method="post" action="/api/contact" onSubmit={onSubmit} className="grid gap-7" data-hero="1" noValidate>
+    <form method="post" action="/api/contact" onSubmit={onSubmit} className="grid gap-7" data-hero="1" aria-busy={state === "sending"}>
       {context && <><p className="t-small text-muted">Regarding: {context.label}</p><input type="hidden" name="source" value={context.path} /></>}
       <Field name="name" label="Name" required />
       <Field name="email" label="Email" type="email" required />
@@ -112,6 +112,7 @@ export default function ContactForm({ needs, context }: { needs: string[]; conte
           name="message"
           rows={5}
           required
+          minLength={10}
           maxLength={5000}
           placeholder={context?.need ? "What is the current workflow, and what would you like to improve?" : "Tell me about your project, workflow or role."}
           className="t-body resize-none border-b border-rule bg-transparent py-2 outline-none transition-colors focus:border-[var(--color-accent)]"
@@ -132,17 +133,19 @@ export default function ContactForm({ needs, context }: { needs: string[]; conte
         className="absolute left-[-9999px] h-px w-px opacity-0"
       />
 
-      <div className="flex items-center gap-6 pt-2">
+      <div className="grid gap-4 pt-2">
         <button
           type="submit"
           disabled={state === "sending"}
-          className="group relative overflow-hidden border border-ink px-7 py-3 disabled:opacity-50"
+          className="group relative w-full overflow-hidden border border-ink px-7 py-3 disabled:opacity-50 sm:w-fit"
         >
           <span className="t-small relative z-10 transition-colors duration-[400ms] group-hover:text-paper">
-            {state === "sending" ? "Sending" : "Send message"}
+            {state === "sending" ? "Sending" : "Send enquiry"}
           </span>
           <span className="absolute inset-0 origin-bottom scale-y-0 bg-[var(--color-accent)] transition-transform duration-[400ms] [transition-timing-function:var(--ease-out-expo)] group-hover:scale-y-100" />
         </button>
+
+        <p className="t-small text-muted">Prefer email? <a className="underline underline-offset-4" href="mailto:olawaleemmanuel100@gmail.com">Email me directly</a>.</p>
 
         {state === "error" && (
           <p className="t-small text-live" role="alert">
