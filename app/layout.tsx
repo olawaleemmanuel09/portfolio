@@ -8,11 +8,11 @@ import Footer from "@/components/layout/Footer";
 import PortfolioAnalytics from "@/components/analytics/PortfolioAnalytics";
 import ProjectTransition from "@/components/motion/ProjectTransition";
 
-const archivo = localFont({
-  src: "./fonts/Archivo-var.woff2",
-  variable: "--font-archivo",
+const atkinson = localFont({
+  src: "./fonts/AtkinsonHyperlegibleNext-var.ttf",
+  variable: "--font-atkinson",
   display: "swap",
-  weight: "100 900",
+  weight: "200 800",
 });
 
 export const metadata: Metadata = {
@@ -30,7 +30,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={archivo.variable}>
+    <html lang="en" className={atkinson.variable}>
       <body>
         <Header />
         <ProjectTransition />

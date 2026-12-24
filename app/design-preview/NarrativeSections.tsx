@@ -10,7 +10,7 @@ const cases = [
     title: "A growing cohort needed one place to work.",
     problem: "Student records, group conversations and assignments were becoming harder to coordinate across separate tools.",
     response: "A student portal with authenticated access, group-scoped chat, submissions and staff review.",
-    evidence: "127 students onboarded and 113 non-deleted group-chat messages at the verified 24 Nov 2026 snapshot.",
+    evidence: "130 students onboarded and 245 non-deleted group-chat messages, verified on 24 December 2026.",
     label: "Documented operations",
     image: "/architecture/cefa-learning-operations.svg",
     alt: "Conceptual diagram showing student access, membership rules, coursework, staff review and group chat",
@@ -54,8 +54,8 @@ export function BusinessChallenges() {
   return (
     <section id="systems" className="v2-challenges v2-container" aria-labelledby="v2-challenges-title">
       <div className="v2-feature-heading" data-v2-reveal>
-        <div><p className="v2-eyebrow">SYSTEMS STUDIO</p><h2 id="v2-challenges-title">Choose the problem.</h2></div>
-        <p>Three different operational constraints. Explore why the systems exist, what was engineered and what the evidence actually supports.</p>
+        <div><h2 id="v2-challenges-title">Business systems</h2></div>
+        <p>Three examples of how I solve operational problems.</p>
       </div>
       <div className="v2-system-showcase">
         <nav className="v2-system-index" aria-label="Explore operational systems">
@@ -91,16 +91,15 @@ export function EngineeringLab() {
     <section id="engineering-lab" className="v2-editorial-band" aria-labelledby="v2-lab-title">
       <div className="v2-container v2-editorial-grid">
         <div className="v2-editorial-copy" data-v2-reveal>
-          <p className="v2-eyebrow">04 / OPEN WORK</p>
-          <h2 id="v2-lab-title">Show the <span>actual build.</span></h2>
-          <p>A capstone is useful when the logic is inspectable. SmartBook shows booking intake, validation, reminders and cancellation paths—not a fabricated predictive model.</p>
+          <h2 id="v2-lab-title">Engineering lab</h2>
+          <p>SmartBook demonstrates booking intake, validation, reminders and cancellation workflows.</p>
           <p className="v2-editorial-note">The archived n8n image shows an earlier booking workflow. It does not prove exactly-once reminders, live provider delivery or a trained no-show model.</p>
           <Link prefetch={false} href="/work/smartbook-ai" className="v2-project-link">Examine SmartBook AI ↗</Link>
           <Link prefetch={false} href="/work#lab" className="v2-project-link">Browse the engineering lab ↗</Link>
         </div>
         <figure className="v2-narrative-media">
           <Image src="/evidence/smartbook-overview.png" alt="Archived SmartBook n8n workflow showing booking, reminders and cancellation branches" width={1366} height={720} sizes="(max-width: 900px) 90vw, 50vw" loading="lazy" />
-          <figcaption>Archived booking-capstone graph. No invented model or delivery metrics.</figcaption>
+          <figcaption>Archived SmartBook booking workflow.</figcaption>
         </figure>
       </div>
     </section>
@@ -111,9 +110,8 @@ export function WorkingMethod() {
   return (
     <section className="v2-method v2-container" aria-labelledby="v2-method-title">
       <div className="v2-section-intro">
-        <p className="v2-eyebrow">05 / METHOD</p>
-        <h2 id="v2-method-title">Less theatre. <span>More responsibility.</span></h2>
-        <p className="v2-section-description">I work at the point where conversations, business decisions and software meet. The difficult part is rarely the first successful demo; it is making the next hundred decisions trustworthy.</p>
+        <h2 id="v2-method-title">How I work</h2>
+        <p className="v2-section-description">I identify the operational bottleneck, validate the data, then build and test the system with the people who will use it.</p>
       </div>
       <div className="v2-method-grid" data-v2-reveal>
         <ol className="v2-method-list">

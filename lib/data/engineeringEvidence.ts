@@ -6,7 +6,7 @@ export type EngineeringEvidence = {
 };
 export const engineeringEvidence: Record<string, EngineeringEvidence> = {
   "cefa": {
-    "boundaries": "A programme with 127 onboarded students and active group conversations needs a clear student experience, reliable access and private group boundaries. An interruption is not proof that a learner has lost their identity.",
+    "boundaries": "A programme with 130 onboarded students and active group conversations needs a clear student experience, reliable access and private group boundaries. An interruption is not proof that a learner has lost their identity.",
     "implementation": [
       {
         "title": "Identity and groups",

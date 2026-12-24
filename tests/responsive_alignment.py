@@ -15,10 +15,11 @@ def metrics(page, selector):
     data=grid.evaluate("""el => {
       const cols=[...el.children];
       const rect=e=>{const r=e.getBoundingClientRect();return {top:r.top,bottom:r.bottom,left:r.left,right:r.right,width:r.width}};
-      return {grid:rect(el),cols:cols.map(c=>({col:rect(c),label:rect(c.querySelector('dt')),value:rect(c.querySelector('dd')),text:c.querySelector('dd').textContent.trim(),fits:c.scrollWidth<=c.clientWidth+1}))};
+      return {grid:rect(el),cols:cols.map(c=>({col:rect(c),label:rect(c.querySelector('dt')),value:rect(c.querySelector('dd')),text:c.querySelector('dd').textContent.trim(),labelSize:parseFloat(getComputedStyle(c.querySelector('dt')).fontSize),valueSize:parseFloat(getComputedStyle(c.querySelector('dd')).fontSize),fits:c.scrollWidth<=c.clientWidth+1}))};
     }""")
     cols=data["cols"]
-    assert [c["text"] for c in cols]==["127","10","113"],data
+    assert [c["text"] for c in cols]==["130","10","245"],data
+    assert all(c["labelSize"]>=15 and c["valueSize"]>=28 for c in cols),data
     for key in ("top","bottom"):
         assert max(c["value"][key] for c in cols)-min(c["value"][key] for c in cols)<=1.5,(selector,key,data)
     assert max(c["col"]["width"] for c in cols)-min(c["col"]["width"] for c in cols)<=1.5,data

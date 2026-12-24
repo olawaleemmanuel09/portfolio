@@ -124,23 +124,22 @@ export default function PortfolioHome({ preview = false }: { preview?: boolean }
 
       {adoption?.metrics?.length ? <section className="v2-adoption" aria-labelledby="v2-adoption-heading">
         <div className="v2-container v2-adoption-grid">
-          <div><p className="v2-eyebrow">ONE VERIFIED SNAPSHOT</p><h2 id="v2-adoption-heading">Real records. <span>No inflated reach.</span></h2><p>CEFA learning programme · database snapshot, 24 November 2026. These are counts, not claims of revenue or concurrent users.</p><Link prefetch={false} href="/work/cefa" className="v2-project-link">See the programme case ↗</Link></div>
+          <div><h2 id="v2-adoption-heading">CEFA learning platform</h2><p>Participation records from the CEFA database snapshot, 24 December 2026.</p><Link prefetch={false} href="/work/cefa" className="v2-project-link">Read the CEFA case study</Link></div>
           <dl>{adoption.metrics.map(metric => <div key={metric.label}><dt>{metric.label}</dt><dd>{metric.value}</dd></div>)}</dl>
         </div>
       </section> : null}
       <section id="v2-work" className="v2-work v2-container" aria-labelledby="v2-work-title">
         <div className="v2-section-intro v2-product-intro" data-v2-reveal>
-          <p className="v2-eyebrow">SELECTED WORK</p>
-          <h2 id="v2-work-title">A different problem. <span>Every time.</span></h2>
-          <p className="v2-section-description">These are the systems behind actual operational constraints. Each story distinguishes the work delivered from the next release gate.</p>
-          <Link prefetch={false} href="/work" className="v2-button v2-accent-button">See the complete project archive</Link>
+          <h2 id="v2-work-title">Selected projects</h2>
+          <p className="v2-section-description">Explore the systems I built for education, hospitality and business operations.</p>
+          <Link prefetch={false} href="/work" className="v2-button v2-accent-button">View all projects</Link>
         </div>
         <div className="v2-showcase">
           {cases.map((project, index) => <details className="v2-project" name="portfolio-v2-projects" open={index === 0} key={project.slug} id={"v2-" + project.slug}>
             <summary><span>{project.title}</span><span className="v2-project-toggle" aria-hidden="true" /></summary>
             <div className="v2-project-copy">
               <p className="v2-project-status">{project.statusLabel}</p>
-              <p className="v2-project-constraint">THE BUSINESS CONSTRAINT</p>
+              
               <p>{project.problem[0]}</p>
               {project.metrics?.length ? <p className="v2-project-metric">{project.metrics[0].value} {project.metrics[0].label.toLowerCase()} · {project.metricsAsOf}</p> : null}
               <p className="v2-project-stack">{project.stack.slice(0, 3).join(" · ")}</p>
@@ -158,12 +157,11 @@ export default function PortfolioHome({ preview = false }: { preview?: boolean }
       <WorkingMethod />
       <section className="v2-contact">
         <div className="v2-container">
-          <p className="v2-eyebrow">06 / COLLABORATION</p>
-          <h2>What&apos;s slowing <span>your business down?</span></h2>
-          <p>Through Laoni, I take on AI engineering roles and projects with a real operational problem to solve.</p>
+          <h2>Discuss your project</h2>
+          <p>I build AI automation and business software through Laoni. Tell me what you need to improve.</p>
           <div className="v2-actions">
-            <Link prefetch={false} href="/contact" className="v2-button v2-accent-button">Discuss a project ↗</Link>
-            <Link prefetch={false} href="/resume" className="v2-project-link">Request my engineering CV ↗</Link>
+            <Link prefetch={false} href="/contact" className="v2-button v2-accent-button">Discuss a project</Link>
+            <Link prefetch={false} href="/resume" className="v2-project-link">View my CV</Link>
           </div>
         </div>
       </section>

@@ -41,15 +41,15 @@ test("landing page and job case distinguish role, flagship and workflow editions
   assert.match(home, /Working systems\./);
   assert.match(home, /I connect AI, APIs and business workflows to solve operational problems/);
   assert.doesNotMatch(home, /class="studio-explorer"|class="studio-lab"|class="studio-about"/);
-  assert.match(home, /No inflated reach/);
-  assert.match(home, /ONE VERIFIED SNAPSHOT/);
-  assert.match(home, /Choose the/);
-  assert.match(home, /Every time/);
-  assert.match(home, /actual build/);
-  assert.match(home, /More responsibility/);
-  assert.match(home, /your business down/);
+  assert.match(home, /CEFA learning platform/);
+  assert.doesNotMatch(home, /ONE VERIFIED SNAPSHOT|No inflated reach/);
+  assert.match(home, /Business systems/);
+  assert.match(home, /Selected projects/);
+  assert.match(home, /Engineering lab/);
+  assert.match(home, /How I work/);
+  assert.match(home, /Discuss your project/);
   assert.match(home, /My projects/);
-  assert.match(home, /database snapshot, 24 November 2026/);
+  assert.match(home, /database snapshot, 24 December 2026/);
   assert.match(home, /href="\/work\/cefa"/);
   assert.match(home, /v2-scene-photo/);
   const job = await (await fetch(origin + "/work/ai-job-scraper")).text();
@@ -103,7 +103,7 @@ test("case studies preserve semantic chapter navigation and evidence boundaries"
     assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
   }
   const ce = await (await fetch(origin + "/work/cefa")).text();
-  for (const number of ["127", "10", "113"]) assert.match(ce, new RegExp(">"+number+"<"));
+  for (const number of ["130", "10", "245"]) assert.match(ce, new RegExp(">"+number+"<"));
   const job = await (await fetch(origin + "/work/ai-job-scraper")).text();
   assert.match(job, /Archived project capture/);
   assert.match(job, /one We Work Remotely RSS feed/);

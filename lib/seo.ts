@@ -52,7 +52,7 @@ export const website = {
 
 type SearchCopy = { title: string; description: string };
 const caseCopy: Record<string, SearchCopy> = {
-  "cefa": { title: "CEFA Learning Platform", description: "Cohort access, private learning groups and staff workflows. Verified November 24, 2026 snapshot: 127 onboarded students, 10 groups and 113 messages." },
+  "cefa": { title: "CEFA Learning Platform", description: "Cohort access, private learning groups and staff workflows. Verified December 24, 2026 snapshot: 130 onboarded students, 10 groups and 245 messages." },
   "whatsapp-ordering-system": { title: "AI WhatsApp Restaurant Ordering", description: "Historical three-branch restaurant ordering flow connecting WhatsApp enquiries to menus, validated orders and staff-controlled payment confirmation." },
   "web-ordering-and-payments": { title: "Restaurant Ordering & Payments", description: "Three-branch commerce release candidate with management, kitchen, branch and accounting workflows. Live payment and dashboard acceptance remain pending." },
   "elion-sales-command-centre": { title: "Real Estate CRM & AI Sales", description: "Real estate CRM foundation for lead capture, AI conversations and human handoff. Hosted acceptance and live messaging remain verification gates." },

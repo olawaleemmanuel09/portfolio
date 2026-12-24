@@ -8,7 +8,7 @@ export const projects: Project[] = [
     status: "production",
     statusLabel: "Production programme",
     period: "Reviewed November 2026",
-    summary: "A learning programme that replaces scattered spreadsheets and group updates with one reliable student experience. On November 24, 2026, the live database recorded 127 onboarded students, 10 learning groups and 113 non-deleted group-chat messages.",
+    summary: "A learning programme that replaces scattered spreadsheets and group updates with one reliable student experience. On December 24, 2026, the live database recorded 130 onboarded students, 10 learning groups and 245 non-deleted group-chat messages.",
     stack: [
       "Supabase Auth",
       "PostgreSQL",
@@ -36,18 +36,18 @@ export const projects: Project[] = [
       }
     ],
     outcome: [
-      "Verified database snapshot, November 24, 2026: 127 active students with linked accounts and claimed invitations; 10 groups; 113 non-deleted group-chat messages. These are participation records, not performance or revenue estimates.",
+      "Verified database snapshot, December 24, 2026: 130 active students with linked accounts and claimed invitations; 10 groups; 245 non-deleted group-chat messages. These are participation records, not performance or revenue estimates.",
       "Programme workflows cover enrolment, group communication and staff review. Permission tests exist; peak concurrent capacity and end-to-end recovery performance remain separate verification gates."
     ],
     decision: {
       title: "Reliable access matters more than extra features",
       body: "Students should not be locked out simply because the database is temporarily busy. Identity, group access and assignment records stay separate from notification delivery; the team can recover the experience without exposing another group's records."
     },
-    metricsAsOf: "2026-11-24",
+    metricsAsOf: "2026-12-24",
     metrics: [
-      { value: "127", label: "Students onboarded" },
+      { value: "130", label: "Students onboarded" },
       { value: "10", label: "Learning groups" },
-      { value: "113", label: "Group-chat messages" }
+      { value: "245", label: "Group-chat messages" }
     ],
     media: [
       {
