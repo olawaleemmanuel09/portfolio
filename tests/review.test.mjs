@@ -114,10 +114,10 @@ function jsonLd(html) {
     .map(match => JSON.parse(match[1]));
 }
 
-test("search metadata is unique, canonical and source-consistent across all 41 pages", async () => {
+test("search metadata is unique, canonical and source-consistent across all 43 pages", async () => {
   const xml = await (await fetch(origin + "/sitemap.xml")).text();
   const urls = [...xml.matchAll(/<loc>(.+?)<\/loc>/g)].map(match => new URL(match[1]));
-  assert.equal(urls.length, 41);
+  assert.equal(urls.length, 43);
   assert.ok(urls.every(url => url.origin === "https://laoni.ng"));
   const titles = new Set(), descriptions = new Set();
   for (const url of urls) {
@@ -288,7 +288,7 @@ test("insights are linked, attributable, canonical and grounded in existing serv
   const index = await (await fetch(origin + "/insights")).text();
   const home = await (await fetch(origin)).text();
   assert.match(home, /href="\/insights"/);
-  for (const slug of ["what-to-automate-first", "whatsapp-automation-for-business", "reliable-ai-agents-for-business"]) {
+  for (const slug of ["what-to-automate-first", "whatsapp-automation-for-business", "reliable-ai-agents-for-business", "business-automation-cost", "hire-n8n-automation-engineer"]) {
     const route = "/insights/" + slug;
     assert.ok(index.includes('href="' + route + '"'));
     const response = await fetch(origin + route);
@@ -307,7 +307,7 @@ test("insights are linked, attributable, canonical and grounded in existing serv
 });
 
 test("service, insights and case links carry context into the canonical contact page", async () => {
-  for (const [path, expected] of [["/services/ai-agents", "AI assistants and agents"], ["/insights/whatsapp-automation-for-business", "WhatsApp business automation"], ["/work/cefa", "CEFA cohort platform"]]) {
+  for (const [path, expected] of [["/services/ai-agents", "AI assistants and agents"], ["/insights/whatsapp-automation-for-business", "WhatsApp business automation"], ["/work/cefa", "CEFA cohort platform"], ["/insights/business-automation-cost", "AI workflow automation"], ["/insights/hire-n8n-automation-engineer", "AI workflow automation"]]) {
     const page = await (await fetch(origin + path)).text();
     const destination = "/contact?from=" + encodeURIComponent(path);
     assert.ok(page.includes('href="' + destination + '"'), path);

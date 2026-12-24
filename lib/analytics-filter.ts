@@ -1,7 +1,7 @@
 import type { BeforeSendEvent } from "@vercel/analytics/next";
 
 const canonicalOrigin = "https://laoni.ng";
-const publicPage = /^\/(?:about\/?|contact\/?|resume\/?|(?:services|work|insights)(?:\/[a-z0-9-]+)?\/?)?$/;
+const publicPage = /^\/(?:about\/?|contact\/?|resume\/?|(?:services|work|insights|industries|solutions)(?:\/[a-z0-9-]+)?\/?)?$/;
 
 // Keep aggregate public page views only. Never forward query strings or fragments.
 export function filterAnalyticsEvent(event: BeforeSendEvent): BeforeSendEvent | null {

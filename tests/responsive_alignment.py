@@ -100,7 +100,7 @@ with sync_playwright() as p:
             page.get_by_label("Email",exact=True).fill("qa@example.com")
             page.get_by_label("Message",exact=True).fill("Synthetic contact form regression test.")
             assert page.get_by_label("Company (optional)",exact=True).input_value()==""
-            page.get_by_role("button",name="Send message").click()
+            page.get_by_role("button",name="Send enquiry").click()
             page.get_by_text("Message received.",exact=True).wait_for()
             assert len(submitted)==1 and submitted[0].get("company","")=="",submitted
             page.close()

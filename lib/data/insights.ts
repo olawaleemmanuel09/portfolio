@@ -99,5 +99,87 @@ export const insights = [
       "voice-booking-agent",
       "elion-sales-command-centre"
     ]
+  },
+  {
+    "slug": "business-automation-cost",
+    "title": "How much does business automation cost?",
+    "description": "Understand what determines AI automation project costs, how to estimate the value of a workflow and what a useful proposal should include.",
+    "answer": "The cost of a business automation project depends on the workflow, the systems it connects, exception handling, testing and ongoing support. A useful estimate separates the initial build from recurring software, messaging, hosting and maintenance costs.",
+    "sections": [
+      {
+        "heading": "Scope the process before pricing the technology",
+        "paragraphs": [
+          "A workflow that transfers validated form submissions into an existing CRM is a different job from a multi-branch ordering system with payments, staff permissions and reconciliation. Start by mapping the trigger, required inputs, destination, expected volume and what happens when an input is missing or an external service fails.",
+          "Ask the engineer to separate discovery, implementation, integration access, testing, rollout and post-launch support. A fixed quote is only meaningful when these boundaries are clear. If the existing system has no usable API or inconsistent records, discovery may be needed before quoting."
+        ]
+      },
+      {
+        "heading": "Estimate the value using your own numbers",
+        "paragraphs": [
+          "Suppose a team manually processes 100 enquiries each week and spends six minutes per enquiry. That is ten staff hours per week. If a pilot demonstrates that seven of those hours can be removed without increasing errors, use seven—not ten—as the weekly saving estimate. This is a hypothetical example, not a measured client outcome.",
+          "Multiply verified hours saved by your relevant loaded labour cost, then subtract ongoing operating expenses and the time needed for exceptions. Also record outcomes that may be harder to price, such as fewer missing enquiries and more consistent handoffs. Do not treat projected savings or revenue as guaranteed."
+        ]
+      },
+      {
+        "heading": "Compare total cost and ownership",
+        "paragraphs": [
+          "A proposal should identify who pays for the workflow host, CRM, AI usage and messaging fees, and what happens when usage grows. Clarify whether monitoring, bug fixes, API changes and new requirements are included in ongoing support or quoted separately.",
+          "Before approving a wider build, agree on acceptance tests, a way to reconcile records, an owner for failures and how the business can take over or export its data. A small, measurable pilot can be more useful than a large implementation whose value is still uncertain."
+        ]
+      },
+      {
+        "heading": "What to send for a project estimate",
+        "paragraphs": [
+          "Share the business process, the tools involved, approximate weekly volume, where the work stalls and your desired outcome. A diagram or anonymised sample is useful; do not send passwords, API keys or confidential customer records.",
+          "For a meaningful estimate, indicate whether you want a new workflow, a repair to an existing system, or ongoing engineering support. The contact page carries this article's context so your request can be scoped against the right service."
+        ]
+      }
+    ],
+    "service": "ai-automation",
+    "caseSlugs": [
+      "lead-capture-crm-sync",
+      "foc-inc-operations"
+    ]
+  },
+  {
+    "slug": "hire-n8n-automation-engineer",
+    "title": "What to look for when hiring an n8n automation engineer",
+    "description": "A buyer's checklist for n8n implementation: workflow design, credentials, errors, data integrity, acceptance tests and handover.",
+    "answer": "Hire an n8n automation engineer who can explain how your workflow behaves when a service fails, a record arrives twice or a staff member needs to intervene. A working demo is useful, but ownership, data integrity, monitoring and recovery matter just as much in production.",
+    "sections": [
+      {
+        "heading": "Ask for a workflow design, not a list of tools",
+        "paragraphs": [
+          "Give candidates a real example with anonymised inputs and an expected result. Ask them to identify the authoritative record, the trigger, the permissions needed, duplicate handling and the point at which a human must intervene. A sensible design might use straightforward API calls and deterministic checks rather than an AI model at every step.",
+          "Ask for an example of a previous implementation with evidence appropriate to its release status. A public workflow export or a documented prototype demonstrates different things from an independently verified live system. The distinction should be explicit."
+        ]
+      },
+      {
+        "heading": "Test the failures that matter to your business",
+        "paragraphs": [
+          "Agree on a short acceptance checklist before work starts. Deliver the same event twice; simulate an unavailable CRM; submit an invalid record; simulate a timeout after a successful write. The expected result should be one correct business record or a visible exception, never a silent failure or an uncontrolled retry.",
+          "For messaging, orders or payments, verify the actual external system before promising success to a customer. Workflows should record outcomes, keep secrets out of logs and allow an authorised person to pause or resolve exceptions. Test with synthetic data first."
+        ]
+      },
+      {
+        "heading": "Make sure you can operate the workflow after handover",
+        "paragraphs": [
+          "Ask for an export of the relevant workflows, an architecture note, credential inventory without the secret values, deployment instructions and a written recovery procedure. If self-hosting is part of the project, establish who is responsible for updates, backups and monitoring; if a managed service is appropriate, understand its limits and ownership boundaries.",
+          "Agree who can change business rules, what constitutes an incident and what support is in scope after launch. Your organisation should retain control of its approved accounts and data, rather than relying on a developer's personal credentials."
+        ]
+      },
+      {
+        "heading": "Prepare a short brief for an engineer",
+        "paragraphs": [
+          "Include the current process, the systems you use, a sample input with private information removed, the result you expect, and the top three ways the process can fail. Specify whether you need a new integration, an audit of an existing workflow or help stabilising a production system.",
+          "This is also a useful way to compare proposals. An engineer should be able to explain the smallest meaningful first release and the evidence that would justify expanding it."
+        ]
+      }
+    ],
+    "service": "ai-automation",
+    "caseSlugs": [
+      "lead-capture-crm-sync",
+      "smartbook-ai"
+    ]
   }
 ];

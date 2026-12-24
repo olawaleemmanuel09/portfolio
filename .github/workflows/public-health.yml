@@ -1,0 +1,27 @@
+name: Public portfolio health
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/check-public-health.mjs'
+      - 'tests/public-health.test.mjs'
+      - '.github/workflows/public-health.yml'
+permissions:
+  contents: read
+concurrency:
+  group: public-portfolio-health-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test monitoring logic
+        run: node --test tests/public-health.test.mjs
+      - name: Verify public site
+        run: node scripts/check-public-health.mjs

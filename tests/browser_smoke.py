@@ -171,17 +171,20 @@ with sync_playwright() as playwright:
             else:
                 route.fulfill(status=200, json={"ok": True})
         page.route("**/api/contact", mock_contact)
-        page.get_by_role("button", name="Send message").click()
-        page.get_by_role("alert").filter(has_text="Name, email and message are all required.").wait_for()
+        page.get_by_role("button", name="Send enquiry").click()
+        assert not page.locator("#name").evaluate("el => el.validity.valid")
+        assert not page.locator("#email").evaluate("el => el.validity.valid")
+        assert not page.locator("#message").evaluate("el => el.validity.valid")
+        assert page.get_by_role("link", name="Email me directly").is_visible()
         assert not requests
         page.locator("#name").fill("Portfolio QA")
         page.locator("#email").fill("qa@example.invalid")
         page.locator("#timeframe").select_option("soon")
         page.locator("#message").fill("Automated portfolio test; no real message.")
-        page.get_by_role("button", name="Send message").click()
+        page.get_by_role("button", name="Send enquiry").click()
         page.get_by_role("alert").filter(has_text="That did not send.").wait_for()
         assert page.locator("#message").input_value() == "Automated portfolio test; no real message."
-        page.get_by_role("button", name="Send message").click()
+        page.get_by_role("button", name="Send enquiry").click()
         page.get_by_text("Message received.", exact=True).wait_for()
         assert len(requests) == 2
         for payload in requests:
