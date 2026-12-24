@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { filterAnalyticsEvent } from "../lib/analytics-filter.ts";
 
 test("canonical public page views are accepted and stripped of query and fragment", () => {
-  for (const path of ["/", "/about", "/contact", "/resume", "/services", "/work/cefa", "/insights/reliable-ai-agents-for-business"]) {
+  for (const path of ["/", "/about", "/contact", "/resume", "/services", "/work/cefa", "/insights/reliable-ai-agents-for-business", "/industries", "/industries/real-estate", "/solutions", "/solutions/crm-lead-follow-up", "/insights/business-automation-cost", "/insights/hire-n8n-automation-engineer"]) {
     assert.deepEqual(filterAnalyticsEvent({ type: "pageview", url: "https://laoni.ng" + path + "?email=example%40example.com#private" }),
       { type: "pageview", url: "https://laoni.ng" + path });
   }
