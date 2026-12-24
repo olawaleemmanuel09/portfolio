@@ -687,7 +687,7 @@
 .v2-section-description, .v2-adoption p:not(.v2-eyebrow), .v2-project-copy, .v2-mobile-project-copy > p:not(.v2-mobile-status), .v2-system-copy p:not(.v2-eyebrow), .v2-editorial-copy p:not(.v2-eyebrow), .v2-method-list p, .v2-contact p { font-size: 1.125rem; line-height: 1.6; }
 .v2-project-link, .v2-mobile-project-copy .v2-project-link, .v2-mobile-story-bridge a, .v2-work .v2-section-intro .v2-button { font-size: 1rem; }
 .v2-project-link { color: var(--v2-accent); text-underline-offset: .18em; }
-.v2-project-status, .v2-mobile-status, .v2-project-stack, .v2-mobile-figure figcaption, .v2-product-scene figcaption, .v2-system-image figcaption, .v2-narrative-media figcaption, .v2-archive-note { font-size: 1rem; line-height: 1.45; }
+.v2-project-status, .v2-mobile-status, .v2-project-stack, .v2-mobile-figure > figcaption, .v2-product-scene figcaption, .v2-system-image figcaption, .v2-narrative-media figcaption, .v2-archive-note { font-size: 1rem; line-height: 1.45; }
 .v2-adoption { padding-block: clamp(2.5rem, 5vw, 5rem); }
 .v2-adoption-grid { grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); align-items: center; gap: clamp(1.5rem, 4vw, 3.75rem); }
 .v2-adoption dl { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap: clamp(.5rem, 2vw, 1.5rem); align-items: stretch; }
@@ -702,4 +702,42 @@
 @media (max-width:420px) {
  .v2-adoption dt { font-size:.9375rem; }
  .v2-adoption dd { font-size: clamp(1.75rem, 8vw, 2.5rem); }
+}
+
+/* Phone typography: keep body text readable without giving every caption
+   the same visual weight. Do not shrink desktop or lock browser text zoom. */
+@media (max-width: 767px), (max-width: 1023px) and (any-pointer: coarse) {
+ .portfolio-v2 { font-size: 1rem; line-height: 1.5; }
+ .v2-brand { font-size: 1.0625rem; line-height: 1.25; }
+ .v2-header-inner { min-width: 0; gap: .75rem; }
+ .v2-menu summary { font-size: .9375rem; white-space: nowrap; min-height: 44px; }
+ .v2-role { font-size: .875rem; }
+ .v2-section-intro h2, .v2-contact h2, .v2-feature-heading h2,
+ .v2-editorial-copy h2, .v2-adoption h2 {
+   font-size: clamp(1.5rem, 5.5vw, 1.75rem); line-height: 1.2;
+ }
+ .v2-work .v2-section-description, .v2-section-description,
+ .v2-adoption p:not(.v2-eyebrow), .v2-project-copy,
+ .v2-mobile-project-copy > p:not(.v2-mobile-status),
+ .v2-system-copy p:not(.v2-eyebrow), .v2-editorial-copy p:not(.v2-eyebrow),
+ .v2-method-list p, .v2-contact p {
+   font-size: 1rem; line-height: 1.5;
+ }
+ .v2-mobile-projects { gap: 1.5rem; }
+ .v2-mobile-project-copy { padding: .625rem .25rem 0; }
+ .v2-mobile-project-copy h3 { font-size: 1.1875rem; line-height: 1.25; font-weight: 650; overflow-wrap: break-word; }
+ .v2-mobile-project-copy > p:not(.v2-mobile-status) { margin-top: .375rem; overflow-wrap: break-word; }
+ .v2-mobile-project-copy .v2-mobile-status { font-size: .875rem; line-height: 1.4; margin-bottom: .25rem; }
+ .v2-mobile-figure > figcaption, .v2-system-image figcaption,
+ .v2-narrative-media figcaption, .v2-product-scene figcaption, .v2-archive-note {
+   font-size: .875rem; line-height: 1.4;
+ }
+ .v2-mobile-figure > figcaption { margin: .375rem .25rem 0; }
+ .v2-mobile-figure .v2-mobile-detail { width: 53%; right: 7%; bottom: 7%; }
+ .v2-mobile-figure .v2-mobile-detail figure { padding: .375rem; }
+ .v2-mobile-figure .v2-mobile-detail figcaption {
+   font-size: .8125rem; line-height: 1.25; margin: .25rem 0 0; overflow-wrap: break-word;
+ }
+ .v2-mobile-project-copy .v2-project-link { font-size: .9375rem; line-height: 1.4; margin-top: .125rem; min-height: 44px; }
+ .v2-adoption dd { font-size: clamp(1.75rem, 7.5vw, 2.25rem); }
 }

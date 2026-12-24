@@ -1746,3 +1746,11 @@ body { font-size: 1.0625rem; line-height: 1.6; }
 @media (min-width: 900px) and (max-width: 1150px) {
  .v2-interior-nav, .v2-interior-actions a { font-size: .9375rem; }
 }
+
+/* Mobile reading scale for interior pages; desktop stays unchanged. */
+@media (max-width: 767px), (max-width: 1023px) and (any-pointer: coarse) {
+ body { font-size: 1rem; line-height: 1.5; }
+ .t-body, .t-lead { font-size: 1rem; line-height: 1.55; }
+ .t-small, .t-index { font-size: .9375rem; line-height: 1.45; }
+ .case-brief-ledger dd { font-size: 1rem; line-height: 1.5; }
+}

@@ -33,7 +33,7 @@ export default function MobileProjects({ projects }: { projects: Project[] }) {
               <p className="v2-mobile-status">{project.statusLabel}</p>
               <h3>{project.title}</h3>
               <p>{project.summary.split(/(?<=\.)\s/)[0]}</p>
-              <Link prefetch={false} className="v2-project-link" href={"/work/" + project.slug}>Explore case study ↗</Link>
+              <Link prefetch={false} className="v2-project-link" href={"/work/" + project.slug}>Explore case study</Link>
             </div>
           </article>
         );

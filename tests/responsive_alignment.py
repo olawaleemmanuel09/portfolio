@@ -27,6 +27,23 @@ def metrics(page, selector):
     assert all(c["col"]["left"]>=data["grid"]["left"]-1 and c["col"]["right"]<=data["grid"]["right"]+1 for c in cols),data
     return data
 
+def phone_cards(page, width):
+    cards=page.locator(".v2-mobile-project:visible")
+    assert cards.count()==6,(width,"missing mobile cards")
+    data=cards.evaluate_all("""els=>els.map(el=>{
+      const copy=el.querySelector('.v2-mobile-project-copy');
+      const body=copy.querySelector('p:not(.v2-mobile-status)');
+      const cap=el.querySelector('.v2-mobile-figure > figcaption');
+      const title=copy.querySelector('h3');
+      const link=copy.querySelector('a');
+      const css=e=>parseFloat(getComputedStyle(e).fontSize);
+      return {body:css(body),caption:css(cap),title:css(title),
+        linkHeight:link.getBoundingClientRect().height,
+        cardFits:el.scrollWidth<=el.clientWidth+1,
+        copyFits:copy.scrollWidth<=copy.clientWidth+1};
+    })""")
+    assert all(16<=c["body"]<=17 and 13<=c["caption"]<=15 and 18<=c["title"]<=20 and c["linkHeight"]>=44 and c["cardFits"] and c["copyFits"] for c in data),(width,data)
+
 def viewport(page,path,width):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"),(width,path,"horizontal overflow")
     assert page.locator("main h1").count()==1,(width,path,"heading")
@@ -46,6 +63,8 @@ with sync_playwright() as p:
                 assert response and response.status==200,(name,width,path)
                 page.evaluate("document.fonts.ready")
                 viewport(page,path,width)
+                if path=="/" and width<768:
+                    phone_cards(page,width)
                 if path=="/contact":
                     company=page.get_by_label("Company (optional)",exact=True)
                     assert company.count()==1 and company.is_visible()
