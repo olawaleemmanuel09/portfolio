@@ -52,8 +52,8 @@ test("archived media files exist and have provenance entries", () => {
 
 test("verified adoption numbers have a snapshot date and no unverified prospect qualification total", () => {
   const ce = catalog.slice(catalog.indexOf('slug: "cefa"'), catalog.indexOf('slug: "whatsapp-ordering-system"'));
-  assert.match(ce, /metricsAsOf: "2026-11-24"/);
-  for (const [value, label] of [["127", "Students onboarded"], ["10", "Learning groups"], ["113", "Group-chat messages"]]) {
+  assert.match(ce, /metricsAsOf: "2026-12-24"/);
+  for (const [value, label] of [["130", "Students onboarded"], ["10", "Learning groups"], ["245", "Group-chat messages"]]) {
     assert.ok(ce.includes('value: "' + value + '"'), label);
     assert.ok(ce.includes('label: "' + label + '"'), label);
   }

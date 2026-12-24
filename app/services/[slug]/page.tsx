@@ -2,6 +2,7 @@ import Link from "next/link";
 import { contactHref } from "@/lib/enquiry";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { acquisitionPages, acquisitionPath } from "@/lib/data/acquisition";
 import { services } from "@/lib/data/services";
 import { projects } from "@/lib/data/projects";
 import { absoluteUrl, pageMetadata, person, organization, organizationId, websiteId } from "@/lib/seo";
@@ -43,6 +44,7 @@ export default async function ServicePage({ params }: Props) {
         <p className="t-body mt-3 text-muted">These case studies show relevant experience, including their documented delivery status and outstanding verification.</p>
         <ul className="mt-6 grid gap-6 md:grid-cols-3">{related.map(p => <li key={p.slug} className="min-w-0 border-t border-rule pt-5"><h3 className="text-xl font-semibold"><Link prefetch={false} href={"/work/" + p.slug} className="link-underline">{p.title}</Link></h3><p className="t-small mt-2 text-muted">{p.statusLabel}</p><p className="t-body mt-3 text-muted">{p.summary}</p></li>)}</ul>
       </section>
+      {acquisitionPages.some(p => p.service === service.slug) && <section className="mt-16 border-t border-rule pt-10"><h2 className="t-h2">Explore specific applications</h2><ul className="mt-4 grid gap-3">{acquisitionPages.filter(p => p.service === service.slug).map(p => <li key={p.slug}><Link prefetch={false} href={acquisitionPath(p)} className="link-underline">{p.name}</Link></li>)}</ul></section>}
       <section className="mt-16 border-t border-rule pt-10"><h2 className="t-h2">{service.question}</h2><p className="t-body mt-4 max-w-[65ch] text-muted">{service.answer}</p></section>
       <section className="mt-16 border-t border-rule pt-10"><h2 className="t-h2">Let&apos;s review your workflow.</h2><p className="t-body mt-3 text-muted">Start with your current process and what needs to change. Scope and delivery depend on the systems involved.</p><div className="mt-5 flex flex-wrap gap-6"><Link prefetch={false} href={contactHref(path)} className="link-underline">Contact Laoni</Link><Link prefetch={false} href="/services" className="link-underline">All services</Link></div></section>
     </div>

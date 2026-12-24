@@ -1,3 +1,4 @@
+import { acquisitionPages, acquisitionPath } from "@/lib/data/acquisition";
 import { services } from "@/lib/data/services";
 import { insights } from "@/lib/data/insights";
 import { projects } from "@/lib/data/projects";
@@ -12,6 +13,9 @@ export const enquiryNeeds = [
 
 export const enquiryCatalog: EnquiryContext[] = [
   { path: "/services", label: "Services" },
+  { path: "/industries", label: "Automation by industry" },
+  { path: "/solutions", label: "Automation solutions" },
+  ...acquisitionPages.map(page => ({ path: acquisitionPath(page), label: page.name, need: services.find(service => service.slug === page.service)?.name })),
   { path: "/work", label: "Projects" },
   { path: "/insights", label: "Engineering insights" },
   ...services.map(service => ({ path: "/services/" + service.slug, label: service.name, need: service.name })),

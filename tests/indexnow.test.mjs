@@ -33,3 +33,11 @@ test("never submit if production key fails", async () => {
 test("reject nonaccepted IndexNow statuses", async () => {
   await assert.rejects(submit({all:true,fetcher:async(url)=>url===keyLocation?new Response(key):url.endsWith("/sitemap.xml")?new Response(xml):new Response(null,{status:403})}), /403/);
 });
+
+test("industry and solution URLs are accepted and scoped for IndexNow", () => {
+  const extra = ["https://laoni.ng/industries","https://laoni.ng/industries/real-estate","https://laoni.ng/solutions","https://laoni.ng/solutions/crm-lead-follow-up"];
+  assert.deepEqual(parseSitemap(extra.map(x=>"<loc>"+x+"</loc>").join("")), extra);
+  assert.deepEqual(selectUrls(extra, ["app/industries/[slug]/page.tsx"]), extra.slice(0,2));
+  assert.deepEqual(selectUrls(extra, ["app/solutions/[slug]/page.tsx"]), extra.slice(2));
+  assert.deepEqual(selectUrls(extra, ["lib/data/acquisition.ts"]), extra);
+});

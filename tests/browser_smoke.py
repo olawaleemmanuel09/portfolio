@@ -60,7 +60,7 @@ with sync_playwright() as playwright:
                     assert page.url.endswith("#case-system")
             if path == "/work/cefa":
                 assert page.get_by_text("Verified operating snapshot", exact=True).count() == 1
-                for number in ("127", "10", "113"):
+                for number in ("130", "10", "245"):
                     assert page.locator('[aria-label="Verified project metrics"]').get_by_text(number, exact=True).count() == 1
             if path == "/work/cefa" and javascript and width == 375:
                 opener = page.locator(".evidence-image-link").first

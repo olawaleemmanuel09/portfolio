@@ -2,6 +2,8 @@ import Link from "next/link";
 
 const channels = [
   { href: "/services", label: "Services" },
+  { href: "/industries", label: "Industries" },
+  { href: "/solutions", label: "Solutions" },
   { href: "/insights", label: "Insights" },
   { href: "/contact", label: "Contact" },
   { href: "mailto:olawaleemmanuel100@gmail.com", label: "Email" },

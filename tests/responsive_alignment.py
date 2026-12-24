@@ -15,16 +15,34 @@ def metrics(page, selector):
     data=grid.evaluate("""el => {
       const cols=[...el.children];
       const rect=e=>{const r=e.getBoundingClientRect();return {top:r.top,bottom:r.bottom,left:r.left,right:r.right,width:r.width}};
-      return {grid:rect(el),cols:cols.map(c=>({col:rect(c),label:rect(c.querySelector('dt')),value:rect(c.querySelector('dd')),text:c.querySelector('dd').textContent.trim(),fits:c.scrollWidth<=c.clientWidth+1}))};
+      return {grid:rect(el),cols:cols.map(c=>({col:rect(c),label:rect(c.querySelector('dt')),value:rect(c.querySelector('dd')),text:c.querySelector('dd').textContent.trim(),labelSize:parseFloat(getComputedStyle(c.querySelector('dt')).fontSize),valueSize:parseFloat(getComputedStyle(c.querySelector('dd')).fontSize),fits:c.scrollWidth<=c.clientWidth+1}))};
     }""")
     cols=data["cols"]
-    assert [c["text"] for c in cols]==["127","10","113"],data
+    assert [c["text"] for c in cols]==["130","10","245"],data
+    assert all(c["labelSize"]>=15 and c["valueSize"]>=28 for c in cols),data
     for key in ("top","bottom"):
         assert max(c["value"][key] for c in cols)-min(c["value"][key] for c in cols)<=1.5,(selector,key,data)
     assert max(c["col"]["width"] for c in cols)-min(c["col"]["width"] for c in cols)<=1.5,data
     assert all(c["fits"] and c["value"]["top"]>=c["label"]["bottom"]-1 for c in cols),data
     assert all(c["col"]["left"]>=data["grid"]["left"]-1 and c["col"]["right"]<=data["grid"]["right"]+1 for c in cols),data
     return data
+
+def phone_cards(page, width):
+    cards=page.locator(".v2-mobile-project:visible")
+    assert cards.count()==6,(width,"missing mobile cards")
+    data=cards.evaluate_all("""els=>els.map(el=>{
+      const copy=el.querySelector('.v2-mobile-project-copy');
+      const body=copy.querySelector('p:not(.v2-mobile-status)');
+      const cap=el.querySelector('.v2-mobile-figure > figcaption');
+      const title=copy.querySelector('h3');
+      const link=copy.querySelector('a');
+      const css=e=>parseFloat(getComputedStyle(e).fontSize);
+      return {body:css(body),caption:css(cap),title:css(title),
+        linkHeight:link.getBoundingClientRect().height,
+        cardFits:el.scrollWidth<=el.clientWidth+1,
+        copyFits:copy.scrollWidth<=copy.clientWidth+1};
+    })""")
+    assert all(16<=c["body"]<=17 and 13<=c["caption"]<=15 and 18<=c["title"]<=20 and c["linkHeight"]>=44 and c["cardFits"] and c["copyFits"] for c in data),(width,data)
 
 def viewport(page,path,width):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"),(width,path,"horizontal overflow")
@@ -40,11 +58,13 @@ with sync_playwright() as p:
         browser=getattr(p,name).launch(**({"executable_path":os.environ["CHROMIUM_PATH"]} if name=="chromium" and os.environ.get("CHROMIUM_PATH") else {}))
         for width,height in sizes:
             page=browser.new_page(viewport={"width":width,"height":height},is_mobile=width<768,has_touch=width<768,reduced_motion="reduce")
-            for path in ("/","/work/cefa","/work","/about","/contact","/resume"):
+            for path in ("/","/work/cefa","/work","/about","/contact","/resume","/industries","/industries/real-estate","/solutions","/solutions/appointment-reminders"):
                 response=page.goto(origin+path,wait_until="domcontentloaded",timeout=45000)
                 assert response and response.status==200,(name,width,path)
                 page.evaluate("document.fonts.ready")
                 viewport(page,path,width)
+                if path=="/" and width<768:
+                    phone_cards(page,width)
                 if path=="/contact":
                     company=page.get_by_label("Company (optional)",exact=True)
                     assert company.count()==1 and company.is_visible()

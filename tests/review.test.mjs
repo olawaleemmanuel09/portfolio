@@ -41,15 +41,15 @@ test("landing page and job case distinguish role, flagship and workflow editions
   assert.match(home, /Working systems\./);
   assert.match(home, /I connect AI, APIs and business workflows to solve operational problems/);
   assert.doesNotMatch(home, /class="studio-explorer"|class="studio-lab"|class="studio-about"/);
-  assert.match(home, /No inflated reach/);
-  assert.match(home, /ONE VERIFIED SNAPSHOT/);
-  assert.match(home, /Choose the/);
-  assert.match(home, /Every time/);
-  assert.match(home, /actual build/);
-  assert.match(home, /More responsibility/);
-  assert.match(home, /your business down/);
+  assert.match(home, /CEFA learning platform/);
+  assert.doesNotMatch(home, /ONE VERIFIED SNAPSHOT|No inflated reach/);
+  assert.match(home, /Business systems/);
+  assert.match(home, /Selected projects/);
+  assert.match(home, /Engineering lab/);
+  assert.match(home, /How I work/);
+  assert.match(home, /Discuss your project/);
   assert.match(home, /My projects/);
-  assert.match(home, /database snapshot, 24 November 2026/);
+  assert.match(home, /database snapshot, 24 December 2026/);
   assert.match(home, /href="\/work\/cefa"/);
   assert.match(home, /v2-scene-photo/);
   const job = await (await fetch(origin + "/work/ai-job-scraper")).text();
@@ -103,7 +103,7 @@ test("case studies preserve semantic chapter navigation and evidence boundaries"
     assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
   }
   const ce = await (await fetch(origin + "/work/cefa")).text();
-  for (const number of ["127", "10", "113"]) assert.match(ce, new RegExp(">"+number+"<"));
+  for (const number of ["130", "10", "245"]) assert.match(ce, new RegExp(">"+number+"<"));
   const job = await (await fetch(origin + "/work/ai-job-scraper")).text();
   assert.match(job, /Archived project capture/);
   assert.match(job, /one We Work Remotely RSS feed/);
@@ -114,10 +114,10 @@ function jsonLd(html) {
     .map(match => JSON.parse(match[1]));
 }
 
-test("search metadata is unique, canonical and source-consistent across all 32 pages", async () => {
+test("search metadata is unique, canonical and source-consistent across all 41 pages", async () => {
   const xml = await (await fetch(origin + "/sitemap.xml")).text();
   const urls = [...xml.matchAll(/<loc>(.+?)<\/loc>/g)].map(match => new URL(match[1]));
-  assert.equal(urls.length, 32);
+  assert.equal(urls.length, 41);
   assert.ok(urls.every(url => url.origin === "https://laoni.ng"));
   const titles = new Set(), descriptions = new Set();
   for (const url of urls) {
@@ -321,4 +321,31 @@ test("service, insights and case links carry context into the canonical contact 
   const bad = await (await fetch(origin + "/contact?from=" + encodeURIComponent("https://external.invalid/"))).text();
   assert.doesNotMatch(bad, /name="source"/);
   assert.match(bad, /Choose a topic/);
+});
+
+test("industry and solution pages have unique canonical content, evidence and contextual conversion paths", async () => {
+  const groups = { industries: ["real-estate","hospitality","professional-services","education"], solutions: ["whatsapp-enquiry-routing","crm-lead-follow-up","appointment-reminders"] };
+  const home = await (await fetch(origin)).text();
+  const xml = await (await fetch(origin + "/sitemap.xml")).text();
+  for(const [kind, slugs] of Object.entries(groups)) {
+    assert.ok(home.includes('href="/'+kind+'"'));
+    const index = await (await fetch(origin+"/"+kind)).text();
+    for(const slug of slugs) {
+      const path = "/"+kind+"/"+slug;
+      assert.ok(index.includes('href="'+path+'"'));
+      assert.ok(xml.includes("https://laoni.ng"+path+"</loc>"));
+      const response = await fetch(origin+path);
+      assert.equal(response.status,200,path);
+      const html = await response.text();
+      assert.ok(html.includes("Relevant project evidence"));
+      assert.match(html,/href="\/work\/[a-z0-9-]+"/);
+      assert.match(html,/href="\/services\/[a-z0-9-]+"/);
+      assert.match(html,/"@type":"Service"/);
+      const dest = "/contact?from="+encodeURIComponent(path);
+      assert.ok(html.includes('href="'+dest+'"'),path);
+      const contact = await (await fetch(origin+dest)).text();
+      assert.ok(contact.includes('name="source"') && contact.includes('value="'+path+'"'),path);
+    }
+    assert.equal((await fetch(origin+"/"+kind+"/invalid-slug")).status,404);
+  }
 });
