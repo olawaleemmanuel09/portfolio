@@ -79,6 +79,21 @@ Vercel Web Analytics is enabled for the portfolio. The production-only integrati
 
 Review the previous 7 and 28 days in Vercel Analytics (production environment, canonical hostname), Google Search Console and Bing Webmaster Tools. Track visitors, top landing pages, referral sources, search impressions, clicks, click-through rate, indexed pages and actual verified enquiries from the contact inbox separately. Contact-page traffic measures interest, not completed enquiries. Record missing data as unavailable rather than zero. AI citation data is available only when the relevant search platform reports it; do not infer citation counts from crawler access or IndexNow acceptance.
 
+
+## Production maintenance
+
+Run `node --test tests/public-health.test.mjs` for the monitor's offline regression tests, then `node scripts/check-public-health.mjs` for the read-only live audit. The monitor checks canonical URL, title, description, heading, noindex directives, sitemap contents and the robots sitemap declaration across every public sitemap URL. It expects at least 41 public pages (the December 2026 launch baseline); change the threshold deliberately if pages are intentionally retired. It never submits contact forms or requests external sitemap origins.
+
+The **Public portfolio health** GitHub workflow is configured for daily checks at 06:17 UTC (07:17 Lagos time) once merged to the default branch, with manual runs from Actions. GitHub can delay scheduled runs; treat this as a daily audit, not an immediate incident alert or external uptime SLA. A failed run reports the affected route and reason. Check the Actions run and configure account-level failure notifications if desired. No extra secrets, runtime dependencies, or paid monitoring service are needed.
+
+### Release checklist
+
+- Before merging UI changes: check the Vercel preview (including mobile form behavior), test the intended routes, and verify public evidence and customer privacy.
+- After a production release: run the production health workflow; confirm the canonical site, sitemap and direct enquiry link. Run a clearly labelled test submission only when authorized, then verify delivery in the owner inbox. A successful GET does not certify mail delivery.
+- Weekly: review search performance and actual qualified enquiries using the respective owner dashboards. Keep private analytics and contact records outside public repository commits.
+- Monthly: review public project descriptions, statistics, client permission and evidence dates. Update CEFA metrics from a verified source, not from assumptions. Review dependencies and unresolved deployment issues.
+- If a failure occurs: inspect the affected path and Vercel logs, reproduce on production, and compare with the previous deployment. Use the Vercel rollback procedure only after verifying the target and receiving appropriate release authorization. Do not alter DNS or disable crawler/preview protection as a shortcut.
+
 ## Deploying
 
 Push to GitHub, import the repo on Vercel, add the two environment variables,
