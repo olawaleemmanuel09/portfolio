@@ -9,7 +9,7 @@ export function parseSitemap(xml) {
   const urls = [...xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)].map(m => {
     const u = new URL(m[1].replaceAll("&amp;", "&"));
     if (u.origin !== origin || u.search || u.hash || u.username || u.password ||
-      !/^\/(?:about\/?|contact\/?|resume\/?|(?:services|work|insights)(?:\/[a-z0-9-]+)?\/?)?$/.test(u.pathname)) {
+      !/^\/(?:about\/?|contact\/?|resume\/?|(?:services|work|insights|industries|solutions)(?:\/[a-z0-9-]+)?\/?)?$/.test(u.pathname)) {
       throw new Error("Unexpected sitemap URL: " + u.href);
     }
     return u.href;
@@ -24,11 +24,11 @@ export function selectUrls(urls, files, all = false) {
   const prefixes = new Set();
   for (const f of files) {
     if (/^app\/(page\.tsx|design-preview\/)/.test(f)) prefixes.add("/");
-    for (const route of ["about", "contact", "resume", "services", "work", "insights"]) {
+    for (const route of ["about", "contact", "resume", "services", "work", "insights", "industries", "solutions"]) {
       if (f.startsWith("app/" + route + "/")) prefixes.add("/" + route);
     }
     if (/^lib\/data\//.test(f) || /^public\/work\//.test(f)) {
-      prefixes.add("/"); prefixes.add("/work"); prefixes.add("/services"); prefixes.add("/insights");
+      prefixes.add("/"); prefixes.add("/work"); prefixes.add("/services"); prefixes.add("/insights"); prefixes.add("/industries"); prefixes.add("/solutions");
     }
   }
   return urls.filter(value => {

@@ -322,3 +322,30 @@ test("service, insights and case links carry context into the canonical contact 
   assert.doesNotMatch(bad, /name="source"/);
   assert.match(bad, /Choose a topic/);
 });
+
+test("industry and solution pages have unique canonical content, evidence and contextual conversion paths", async () => {
+  const groups = { industries: ["real-estate","hospitality","professional-services","education"], solutions: ["whatsapp-enquiry-routing","crm-lead-follow-up","appointment-reminders"] };
+  const home = await (await fetch(origin)).text();
+  const xml = await (await fetch(origin + "/sitemap.xml")).text();
+  for(const [kind, slugs] of Object.entries(groups)) {
+    assert.ok(home.includes('href="/'+kind+'"'));
+    const index = await (await fetch(origin+"/"+kind)).text();
+    for(const slug of slugs) {
+      const path = "/"+kind+"/"+slug;
+      assert.ok(index.includes('href="'+path+'"'));
+      assert.ok(xml.includes("https://laoni.ng"+path+"</loc>"));
+      const response = await fetch(origin+path);
+      assert.equal(response.status,200,path);
+      const html = await response.text();
+      assert.ok(html.includes("Relevant project evidence"));
+      assert.match(html,/href="\/work\/[a-z0-9-]+"/);
+      assert.match(html,/href="\/services\/[a-z0-9-]+"/);
+      assert.match(html,/"@type":"Service"/);
+      const dest = "/contact?from="+encodeURIComponent(path);
+      assert.ok(html.includes('href="'+dest+'"'),path);
+      const contact = await (await fetch(origin+dest)).text();
+      assert.ok(contact.includes('name="source"') && contact.includes('value="'+path+'"'),path);
+    }
+    assert.equal((await fetch(origin+"/"+kind+"/invalid-slug")).status,404);
+  }
+});

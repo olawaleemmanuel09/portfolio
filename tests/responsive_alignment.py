@@ -58,7 +58,7 @@ with sync_playwright() as p:
         browser=getattr(p,name).launch(**({"executable_path":os.environ["CHROMIUM_PATH"]} if name=="chromium" and os.environ.get("CHROMIUM_PATH") else {}))
         for width,height in sizes:
             page=browser.new_page(viewport={"width":width,"height":height},is_mobile=width<768,has_touch=width<768,reduced_motion="reduce")
-            for path in ("/","/work/cefa","/work","/about","/contact","/resume"):
+            for path in ("/","/work/cefa","/work","/about","/contact","/resume","/industries","/industries/real-estate","/solutions","/solutions/appointment-reminders"):
                 response=page.goto(origin+path,wait_until="domcontentloaded",timeout=45000)
                 assert response and response.status==200,(name,width,path)
                 page.evaluate("document.fonts.ready")

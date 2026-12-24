@@ -8,7 +8,7 @@ export const timeframes = [
 ];
 
 export function contactHref(path: string) {
-  return /^\/(?:services|work|insights)(?:\/[a-z0-9-]+)?$/.test(path)
+  return /^\/(?:services|work|insights|industries|solutions)(?:\/[a-z0-9-]+)?$/.test(path)
     ? "/contact?from=" + encodeURIComponent(path)
     : "/contact";
 }

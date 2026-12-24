@@ -20,6 +20,7 @@ export default function Services() {
           <Link prefetch={false} href={"/services/" + s.slug} className="mt-5 inline-block link-underline">Explore the service</Link>
         </li>)}
       </ul>
+      <section className="mt-10 border-t border-rule pt-8"><h2 className="t-h2">Explore by industry or problem</h2><div className="mt-4 flex flex-wrap gap-5"><Link prefetch={false} href="/industries" className="link-underline">Automation by industry</Link><Link prefetch={false} href="/solutions" className="link-underline">Automation solutions</Link></div></section>
       <p className="t-body mt-10 text-muted">Not sure where to begin? Read the <Link prefetch={false} href="/insights" className="link-underline">engineering guides</Link> on choosing and validating automation.</p>
       <section className="mt-16 border-t border-rule pt-10"><h2 className="t-h2">Have a process in mind?</h2><p className="t-body mt-3 text-muted">Tell me what your team needs to improve. We can review the workflow and agree on a practical scope.</p><Link prefetch={false} className="mt-5 inline-block link-underline" href={contactHref("/services")}>Discuss a project</Link></section>
     </div>
